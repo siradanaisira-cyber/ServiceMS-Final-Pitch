@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceMS — Final Presentation · Team CyberX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  ServiceMS — Final Presentation (Team CyberX · หัวข้อ 7 Service and Support)
+  ดีไซน์อ้างอิง webapp Instance 2 (glass-v3)
+  โครงเรื่อง: ปัญหา → Workflow → ระบบ (AI ช่วยสร้าง · เสถียรและตรวจสอบได้) → การพัฒนาอย่างต่อเนื่อง → ก้าวต่อไป → Demo + คู่มือทดลองใช้งาน (11 สไลด์หลัก ~6:30 นาที + ภาคผนวก 1 สไลด์)
+  ปุ่ม:  → / Space = ถัดไป · ← = ย้อนกลับ · Home / End · N = บทพูด (Speaker Notes) · T = หยุด/เดินนาฬิกา · F = เต็มจอ
+  สไลด์ Demo: กด "เล่นอัตโนมัติ" หรือ Enter = ขั้นถัดไป (หน้าจอจำลอง ข้อมูลตัวอย่าง) · ฉบับพิมพ์ A4: ServiceMS Judge Trial Guide.html
+-->
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#16233f;--navy-mid:#243a63;
+  --blue:#2d7ff9;--blue2:#5aa2ff;--orange:#f5920b;--orange2:#ffab3d;--purple:#6d5cff;
+  --green:#16995a;--line:#06C755;--red:#e0483e;
+  --t0:#16233f;--t1:#3a4c6b;--t2:#6b7d99;--t3:#a3afc2;--bd:#e3e9f2;
+  --fd:'Bai Jamjuree','IBM Plex Sans Thai',sans-serif;
+  --fb:'IBM Plex Sans Thai',sans-serif;
+  --fm:'IBM Plex Mono',ui-monospace,monospace;
+}
+html,body{height:100%;background:#070d1a;overflow:hidden;font-family:var(--fb);color:var(--t0)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;flex:0 0 auto;transform-origin:50% 50%;overflow:hidden;background:#e9eef8}
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.slide.active{visibility:visible;z-index:2;animation:slideIn .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.notes{display:none}
+
+/* ═════════ ICON ═════════ */
+.ico{display:inline-flex;width:1em;height:1em;flex:0 0 auto}
+.ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ═════════ APP FRAME (Instance 2) ═════════ */
+.app{background:#e9eef8}
+.orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.orbs i{position:absolute;border-radius:50%;filter:blur(90px)}
+.orbs .o1{width:720px;height:720px;left:260px;top:-320px;background:rgba(45,127,249,.26)}
+.orbs .o2{width:620px;height:620px;right:-220px;top:32%;background:rgba(245,146,11,.16)}
+.orbs .o3{width:640px;height:640px;left:36%;bottom:-360px;background:rgba(109,92,255,.16)}
+.side{position:absolute;left:0;top:0;bottom:0;width:300px;z-index:3;display:flex;flex-direction:column;color:#fff;
+  background:linear-gradient(180deg,rgba(20,34,64,.95),rgba(11,20,40,.97));border-right:1px solid rgba(255,255,255,.08);box-shadow:10px 0 34px rgba(10,20,40,.14)}
+.side-h{padding:28px 24px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+.side-h .brand{display:flex;align-items:center;gap:13px}
+.side-h .lg{width:48px;height:48px;border-radius:11px;background:#fff url(assets/logo.jpg) center/82% no-repeat;box-shadow:0 4px 12px rgba(0,0,0,.25);flex:0 0 auto}
+.side-h .nm{font-family:var(--fd);font-size:25px;font-weight:700}
+.side-h .nm span{color:var(--orange2)}
+.side-h .pill{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:1.4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.8)}
+.side-n{flex:1;padding:14px 14px;overflow:hidden}
+.ns-t{font-size:12px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:1.2px;padding:14px 12px 6px}
+.ni{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;font-size:16.5px;color:rgba(255,255,255,.6);cursor:pointer;line-height:1.25}
+.ni:hover{background:rgba(255,255,255,.07)}
+.ni .cd{flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.7)}
+.ni.on{background:linear-gradient(135deg,rgba(90,162,255,.34),rgba(90,162,255,.12));color:#fff;box-shadow:inset 0 0 0 1px rgba(140,190,255,.28),0 4px 14px rgba(45,127,249,.22)}
+.ni.on .cd{background:var(--blue);color:#fff}
+.ni.ap{opacity:.62}
+.side-f{padding:16px 20px 20px;border-top:1px solid rgba(255,255,255,.08)}
+.uinfo{display:flex;align-items:center;gap:11px}
+.uav{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;font-size:15px}
+.uname{font-size:15px;font-weight:600}.urole{font-size:12.5px;color:rgba(255,255,255,.45)}
+.clock{margin-top:12px;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);font-family:var(--fm);font-size:12.5px;color:rgba(255,255,255,.5)}
+.clock b{font-size:18px;color:#fff;font-weight:600}
+.clock.warn b{color:var(--orange2)}.clock.over b{color:#ff7b7b}
+.top{position:absolute;left:300px;right:0;top:0;height:80px;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 56px;
+  background:rgba(255,255,255,.6);border-bottom:1px solid rgba(255,255,255,.8);box-shadow:0 4px 18px rgba(22,35,63,.05);backdrop-filter:blur(18px) saturate(160%)}
+.top .crumb{font-size:14px;color:var(--t2);font-weight:500;letter-spacing:.4px}
+.top h2{font-family:var(--fd);font-size:24px;font-weight:700;color:var(--navy);line-height:1.2;margin-top:2px}
+.cnt{font-family:var(--fm);font-size:15px;color:var(--t2)}
+.body{position:absolute;left:300px;right:0;top:80px;bottom:0;padding:44px 56px 46px;z-index:1;display:flex;flex-direction:column;gap:30px}
+
+/* ═════════ TYPOGRAPHY ═════════ */
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.kick{font-family:var(--fm);font-size:15px;font-weight:600;letter-spacing:2px;color:var(--blue);text-transform:uppercase}
+.lead{font-family:var(--fd);font-size:46px;font-weight:700;line-height:1.2;color:var(--navy);margin-top:8px}
+.lead em{font-style:normal;color:var(--blue)}
+.lead .o{color:var(--orange)}
+.sub{font-size:22px;color:var(--t2);line-height:1.55;margin-top:10px;max-width:1300px}
+.foot{font-size:15.5px;color:var(--t2);line-height:1.5}
+
+/* ═════════ COMPONENTS ═════════ */
+.card{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.92);border-radius:20px;
+  box-shadow:0 10px 30px rgba(31,56,110,.09),inset 0 1px 0 rgba(255,255,255,.7);backdrop-filter:blur(18px) saturate(155%);padding:30px 34px;position:relative;overflow:hidden}
+.card.bar::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:var(--c,var(--blue))}
+.card.col{display:flex;flex-direction:column}
+.card.mid{justify-content:center}
+.card h4{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--navy);line-height:1.3}
+.card p{font-size:21px;line-height:1.6;color:var(--t1)}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.card li{font-size:20.5px;line-height:1.55;color:var(--t1);padding-left:24px;position:relative}
+.card li::before{content:'';position:absolute;left:3px;top:.68em;width:8px;height:8px;border-radius:50%;background:var(--c,var(--blue))}
+.card li b,.card p b{color:var(--navy);font-weight:600}
+.ic{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:29px;flex:0 0 auto;color:var(--c,var(--blue));background:color-mix(in srgb,var(--c,var(--blue)) 11%,#fff)}
+.tag{display:inline-flex;align-items:center;padding:5px 13px;border-radius:999px;font-size:15px;font-weight:600;color:var(--t2);background:rgba(255,255,255,.85);border:1px solid var(--bd)}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;font-size:17px;font-weight:600;background:#fff;border:1px solid var(--bd);color:var(--t1)}
+.chip .ico{font-size:19px}
+.sts{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.3px}
+.sts.ok{background:rgba(22,153,90,.13);color:#0f7a4a}.sts.plan{background:rgba(245,146,11,.15);color:#b45309}.sts.nx{background:rgba(109,92,255,.12);color:#5b47e0}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.row{display:flex;gap:24px}
+.fill{display:inline-block;padding:2px 14px;border-radius:9px;border:2px dashed var(--orange);color:var(--orange);background:#fff8ef;font-family:var(--fb);font-size:.48em;font-weight:700;vertical-align:middle;line-height:1.55;letter-spacing:0}
+.shot{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 30px rgba(31,56,110,.14);background:#f2f6fb}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.shot .cap{position:absolute;left:14px;bottom:14px;padding:7px 14px;border-radius:10px;background:rgba(22,35,63,.86);color:#fff;font-size:15.5px;font-weight:600;backdrop-filter:blur(6px)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:14px;letter-spacing:1px;color:var(--t2);font-weight:600;padding:12px 16px;border-bottom:1px solid var(--bd)}
+.tbl td{padding:18px 16px;border-bottom:1px solid #edf1f7;color:var(--t1);vertical-align:top;font-size:20px;line-height:1.5}
+.tbl tr:last-child td{border-bottom:0}
+.col.mid > .tbl td{padding:26px 16px;font-size:21px}
+.tbl td b{color:var(--navy);font-weight:600}
+
+/* stepper */
+.stepper{display:flex;align-items:flex-start}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;text-align:center}
+.step::before{content:'';position:absolute;top:35px;left:-50%;width:100%;height:3px;background:linear-gradient(90deg,var(--blue2),var(--blue))}
+.step:first-child::before{display:none}
+.sdot{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--blue);box-shadow:0 6px 18px rgba(45,127,249,.2)}
+.step .sn{margin-top:14px;font-family:var(--fm);font-size:13px;font-weight:600;color:var(--t3);letter-spacing:1.5px}
+.step .sl{margin-top:2px;font-family:var(--fd);font-size:25px;font-weight:700;color:var(--navy)}
+.step .sd{margin-top:6px;font-size:17.5px;color:var(--t2);line-height:1.45;padding:0 14px}
+
+/* stat */
+.stat{padding:26px 30px}
+.stat .lb{font-size:17px;color:var(--t2);font-weight:600}
+.stat .v{font-family:var(--fd);font-size:60px;font-weight:700;color:var(--navy);letter-spacing:-1px;line-height:1.05;margin-top:14px}
+.stat .v small{font-size:22px;color:var(--t2);font-weight:600;letter-spacing:0;margin-left:8px}
+.stat .ft{margin-top:14px;padding-top:12px;border-top:1px solid #edf1f7;font-size:16px;color:var(--t2);line-height:1.45}
+.stat .ft b{color:var(--t1);font-weight:600}
+
+/* kpi (impact) / big cards */
+.kpi .stat{display:flex;flex-direction:column;justify-content:center}
+.kpi .stat .v{font-size:72px;margin-top:18px}
+.kpi .stat .ft{margin-top:20px}
+.big .card{justify-content:center}
+.big .card h4{font-size:27px}
+.big .card li{font-size:22px}
+.big .card .foot{font-size:17px}
+.card ul.lg{gap:20px}.card ul.lg li{font-size:22.5px}
+
+/* phase (roadmap) */
+.phase .card{padding:40px 46px;justify-content:center}
+.phase .pn{flex:0 0 auto;padding:14px 20px;border-radius:14px;background:var(--blue);color:#fff;font-family:var(--fm);font-weight:600;font-size:20px;letter-spacing:1.5px}
+.phase .py{font-family:var(--fd);font-size:24px;font-weight:700;color:var(--t2)}
+.phase .py small{font-size:16px;font-weight:600;color:var(--t3);margin-left:8px}
+.phase h4{font-size:32px;margin-top:2px;white-space:nowrap}
+.phase ul{margin-top:40px;gap:28px}
+.phase li{font-size:23.5px;padding-left:28px}
+.phase li::before{width:10px;height:10px;top:.62em}
+
+
+/* ═════════ LIVE DEMO (คลิกแล้วทำงานอัตโนมัติ) ═════════ */
+.dctl{display:flex;gap:12px;flex:0 0 auto}
+.dbtn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 24px;border-radius:14px;border:1px solid var(--bd);background:#fff;font-family:var(--fb);font-size:18px;font-weight:600;color:var(--navy);cursor:pointer;box-shadow:0 6px 16px rgba(31,56,110,.08)}
+.dbtn:hover{border-color:#c5d3e8}
+.dbtn .ico{font-size:20px}
+.dbtn.pri{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(45,127,249,.32)}
+.dbtn.pri.run{background:linear-gradient(135deg,#ffb54d,var(--orange));box-shadow:0 8px 20px rgba(245,146,11,.3)}
+.demo{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:370px 316px 1fr;gap:24px}
+/* guide column */
+.demo .dg{display:flex;flex-direction:column;gap:10px;min-height:0}
+.demo .gs{border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.66));border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(31,56,110,.07);cursor:pointer;transition:box-shadow .25s}
+.demo .gs.on{box-shadow:0 0 0 2.5px var(--c),0 12px 28px rgba(31,56,110,.12);background:#fff}
+.demo .gs-h{display:flex;align-items:center;gap:13px;padding:12px 16px}
+.demo .gs-n{width:38px;height:38px;border-radius:11px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-weight:600;font-size:17px;background:#eef2f8;color:var(--t2)}
+.demo .gs.on .gs-n,.demo .gs.ok .gs-n{background:var(--c);color:#fff}
+.demo .gs-t{font-family:var(--fd);font-size:19px;font-weight:700;color:var(--navy);line-height:1.25}
+.demo .gs-r{font-size:13.5px;font-weight:600;color:var(--c)}
+.demo .gs-ok{margin-left:auto;width:26px;height:26px;border-radius:50%;background:rgba(22,153,90,.13);color:var(--green);font-weight:700;font-size:14px;display:none;align-items:center;justify-content:center}
+.demo .gs.ok .gs-ok{display:flex}
+.demo .gs-b{display:none;padding:0 16px 14px 67px}
+.demo .gs.on .gs-b{display:block}
+.demo .gs-m{font-size:14px;color:var(--t2);margin-bottom:9px;padding:5px 9px;border-radius:8px;background:#f3f6fb;transition:background .2s}
+.demo .gs-m.now{background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--navy)}
+.demo .gs ol{list-style:none;display:flex;flex-direction:column;gap:8px}
+.demo .gs li{font-size:15.5px;line-height:1.45;color:var(--t2);padding-left:27px;position:relative}
+.demo .gs li::before{content:'';position:absolute;left:0;top:.2em;width:17px;height:17px;border-radius:50%;border:2px solid #cfd8e6;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:700}
+.demo .gs li.now{color:var(--navy);font-weight:600}
+.demo .gs li.now::before{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.demo .gs li.done{color:var(--t1)}
+.demo .gs li.done::before{content:'✓';background:var(--c);border-color:var(--c)}
+.demo .gs-st{margin-top:11px;font-family:var(--fm);font-size:13px;color:var(--t2)}
+.demo .gs-st b{color:var(--navy);padding:2px 8px;border-radius:6px;background:#f1f4f9;border:1px solid var(--bd)}
+.demo .dg-ft{margin-top:auto;font-size:14px;color:var(--t2);line-height:1.5;padding:0 4px}
+.demo .dg-ft b{color:var(--navy)}
+/* phone (LINE) */
+.demo .phone{border-radius:46px;background:#0e1526;padding:11px;box-shadow:0 22px 50px rgba(16,30,60,.3);display:flex;min-height:0}
+.demo .phone.buzz{animation:buzz .45s}
+@keyframes buzz{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.demo .ph-in{flex:1;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;background:#8ea9cf;min-height:0}
+.demo .ph-top{background:#fff;flex:0 0 auto}
+.demo .ph-st{height:32px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:13px;font-weight:600;color:#1d2433}
+.demo .ph-hd{display:flex;align-items:center;gap:10px;padding:4px 14px 10px;border-bottom:1px solid #edf0f4}
+.demo .ph-av{width:36px;height:36px;border-radius:50%;background:#fff url(assets/logo.jpg) center/78% no-repeat;border:1px solid var(--bd);flex:0 0 auto}
+.demo .ph-hd b{font-size:15px;color:#1d2433;display:block;line-height:1.2}
+.demo .ph-hd small{font-size:11px;color:#06a84a;font-weight:600}
+.demo .ph-chat{flex:1;min-height:0;overflow:hidden;padding:12px 10px;display:flex;flex-direction:column;gap:8px}
+.demo .bb{max-width:84%;padding:8px 12px;border-radius:16px;font-size:13.5px;line-height:1.45;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;flex:0 0 auto}
+.demo .bb.in{opacity:1;transform:none}
+.demo .bb.b{align-self:flex-start;background:#fff;color:#1d2433;border-top-left-radius:5px}
+.demo .bb.u{align-self:flex-end;background:#9fe28a;color:#13210c;border-top-right-radius:5px}
+.demo .bb.p{align-self:flex-end;width:150px;height:96px;padding:0;border-radius:14px;background:linear-gradient(135deg,#59647a,#2c3444);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;gap:4px}
+.demo .bb.p span{font-size:26px}
+.demo .bb small{color:#6b7d99}
+.demo .bb.typing{display:flex;gap:4px;padding:12px 14px}
+.demo .bb.typing i{width:7px;height:7px;border-radius:50%;background:#a3afc2;animation:dot 1s infinite}
+.demo .bb.typing i:nth-child(2){animation-delay:.15s}.demo .bb.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
+.demo .ph-qr{display:flex;gap:8px;justify-content:center;padding:0 10px 8px;flex:0 0 auto}
+.demo .qrc{padding:6px 14px;border-radius:999px;background:#fff;border:1.5px solid #06C755;color:#06a84a;font-size:13px;font-weight:600}
+.demo .ph-bar{display:flex;align-items:center;gap:8px;padding:10px 12px 18px;background:#fff;flex:0 0 auto}
+.demo .ph-plus{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#6b7d99}
+.demo .ph-field{flex:1;min-width:0;height:36px;border-radius:18px;background:#f1f3f6;padding:0 14px;display:flex;align-items:center;font-size:13.5px;color:#9aa5b5;white-space:nowrap;overflow:hidden}
+.demo .ph-field.has{color:#1d2433}
+.demo .ph-field:empty::after{content:'Aa'}
+.demo .ph-send{width:36px;height:36px;border-radius:50%;background:#06C755;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto}
+/* browser (web app) */
+.demo .bw{position:relative;border-radius:18px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.95);box-shadow:0 22px 50px rgba(16,30,60,.2);display:flex;flex-direction:column;min-height:0}
+.demo .bw-bar{height:44px;flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 16px;background:#eef1f6;border-bottom:1px solid #dfe5ee}
+.demo .bw-bar > i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.demo .bw-bar > i:nth-child(2){background:#febc2e}.demo .bw-bar > i:nth-child(3){background:#28c840}
+.demo .bw-url{margin-left:12px;flex:1;max-width:400px;height:28px;border-radius:8px;background:#fff;display:flex;align-items:center;gap:7px;padding:0 12px;font-family:var(--fm);font-size:13px;color:var(--t2)}
+.demo .bw-tag{margin-left:auto;font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:1px;color:#b45309;background:#fff4e0;border:1px solid #fbd9a5;padding:3px 9px;border-radius:6px}
+.demo .bw-app{flex:1;display:flex;min-height:0;background:#eef2f9}
+.demo .ma{width:184px;flex:0 0 auto;display:flex;flex-direction:column;color:#fff;background:linear-gradient(180deg,#14223f,#0b1428)}
+.demo .ma-h{display:flex;align-items:center;gap:8px;padding:13px 13px 12px;font-family:var(--fd);font-weight:700;font-size:16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.demo .ma-h b{color:var(--orange2)}
+.demo .ma-lg{width:26px;height:26px;border-radius:7px;background:#fff url(assets/logo.jpg) center/82% no-repeat;flex:0 0 auto}
+.demo .ma nav{flex:1;padding:4px 8px}
+.demo .ma .st{font-size:10px;font-weight:600;letter-spacing:1px;color:rgba(255,255,255,.4);padding:11px 8px 4px}
+.demo .mi{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:8px;font-size:12.5px;color:rgba(255,255,255,.66);transition:background .2s}
+.demo .mi.on{background:rgba(90,162,255,.3);color:#fff;box-shadow:inset 0 0 0 1px rgba(140,190,255,.3)}
+.demo .mi.pressed{background:rgba(90,162,255,.45)}
+.demo .mi .bd{margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--orange);color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.demo .ma-u{display:flex;align-items:center;gap:9px;padding:11px 13px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;font-weight:600}
+.demo .ma-u .av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:0 0 auto}
+.demo .ma-u small{display:block;font-size:10.5px;font-weight:400;color:rgba(255,255,255,.45)}
+.demo .mc{flex:1;min-width:0;display:flex;flex-direction:column}
+.demo .mc-top{height:52px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(255,255,255,.8);border-bottom:1px solid #e1e7f0;font-family:var(--fd);font-weight:700;font-size:17px;color:var(--navy)}
+.demo .bell{position:relative;font-size:18px}
+.demo .bell i{position:absolute;top:-6px;right:-9px;min-width:17px;height:17px;border-radius:9px;background:var(--red);color:#fff;font-size:10px;font-style:normal;font-weight:700;display:none;align-items:center;justify-content:center}
+.demo .bell.has i{display:flex}
+.demo .mc-body{flex:1;min-height:0;overflow:hidden;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.demo .mk{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:13px 15px;box-shadow:0 4px 12px rgba(31,56,110,.05);font-size:12.5px;color:var(--t1)}
+.demo .mk-h{font-family:var(--fd);font-weight:700;font-size:15px;color:var(--navy)}
+.demo .mk-sub{font-size:12px;color:var(--t2);margin-top:2px}
+.demo .rb{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demo .tabs{display:flex;gap:6px}
+.demo .tab{padding:6px 12px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--t2);background:#fff;border:1px solid #e3e9f2}
+.demo .tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.demo .tab b{display:inline-block;margin-left:4px;padding:0 6px;border-radius:7px;background:var(--orange);color:#fff;font-size:10.5px}
+.demo .mb{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:8px;font-size:12.5px;font-weight:600;border:1px solid #d9e1ec;background:#fff;color:var(--navy);white-space:nowrap;transition:transform .12s,box-shadow .12s}
+.demo .mb.g{background:var(--green);border-color:var(--green);color:#fff}
+.demo .mb.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.demo .mb.r{color:var(--red);border-color:#f3c4c0}
+.demo .pressed{transform:scale(.94);box-shadow:0 0 0 4px rgba(45,127,249,.28)}
+.demo .cs{font-family:var(--fm);font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.demo .s-PENDING{background:#fff1d9;color:#b45309}.demo .s-APPROVED,.demo .s-DONE{background:#dff5e9;color:#0f7a4a}.demo .s-IN_PROGRESS{background:#e3edff;color:#1f5fd0}
+.demo .mt{width:100%;border-collapse:collapse;font-size:12.5px}
+.demo .mt th{text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.6px;color:var(--t2);padding:7px 8px;border-bottom:1px solid #e3e9f2}
+.demo .mt td{padding:10px 8px;border-bottom:1px solid #eef2f7;color:var(--t1);vertical-align:middle}
+.demo .mt tr:last-child td{border-bottom:0}
+.demo .mt td b{color:var(--navy);font-family:var(--fm);font-size:12px}
+.demo .acts{display:flex;gap:6px;justify-content:flex-end}
+.demo .none{text-align:center;padding:26px 10px;color:var(--t3);font-size:12.5px}
+.demo .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.demo .tile{border-top:4px solid var(--c)}
+.demo .tile .n{font-family:var(--fd);font-size:30px;font-weight:700;color:var(--navy);line-height:1.1;margin-top:4px}
+.demo .actl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.demo .actl div{display:flex;gap:10px;padding:7px 10px;border-radius:8px;background:#f6f8fc}
+.demo .actl span{font-family:var(--fm);font-size:11px;color:var(--t3);flex:0 0 auto;padding-top:1px}
+.demo .rq-g{display:flex;gap:12px;margin-top:10px}
+.demo .rq-ph{width:84px;height:64px;border-radius:9px;background:linear-gradient(135deg,#59647a,#2c3444);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
+.demo .rq-d{display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.demo .rq-d span{display:inline-block;width:92px;color:var(--t2)}
+.demo .rq-a{display:flex;justify-content:flex-end;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #eef2f7}
+.demo .rq-ok{margin-top:10px;padding:8px 10px;border-radius:8px;background:#effaf3;color:#0f7a4a;font-size:12.5px}
+.demo .tmg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.demo .tmc{display:flex;align-items:center;gap:10px}
+.demo .tmc b{display:block;color:var(--navy);font-size:13px}
+.demo .tmc small{font-size:11px;color:var(--t2)}
+.demo .tav{width:32px;height:32px;border-radius:50%;background:#eef2f8;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto}
+.demo .sch{display:flex;align-items:center;gap:12px;margin-top:9px;padding:9px 10px;border-radius:9px;background:#f6f8fc;font-size:12.5px}
+.demo .sch b{color:var(--navy);font-size:12px}
+.demo .flash{animation:flash 1.6s}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(45,127,249,.55);background:#eef5ff}100%{box-shadow:0 0 0 16px rgba(45,127,249,0)}}
+/* modal */
+.demo .mm{position:absolute;left:0;right:0;top:44px;bottom:0;z-index:5;display:none;align-items:center;justify-content:center;background:rgba(14,24,46,.4)}
+.demo .mm.on{display:flex}
+.demo .mm-box{width:440px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.28);animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+.demo .mm-h{padding:13px 18px;font-family:var(--fd);font-weight:700;font-size:15px;color:var(--navy);border-bottom:1px solid #eef2f7}
+.demo .mm-b{padding:14px 18px;display:flex;flex-direction:column;gap:11px}
+.demo .mm-i{font-size:12px;color:var(--t2);padding:7px 10px;border-radius:8px;background:#f6f8fc}
+.demo .mm-f{display:flex;justify-content:flex-end;gap:8px;padding:11px 18px;background:#f7f9fc;border-top:1px solid #eef2f7}
+.demo .fl{font-size:11.5px;font-weight:600;color:var(--t2);margin-bottom:4px}
+.demo .fi{min-height:34px;border:1px solid #d9e1ec;border-radius:8px;padding:0 10px;display:flex;align-items:center;font-size:13px;color:var(--navy);background:#fff;transition:border-color .15s,box-shadow .15s}
+.demo .fi:empty::after{content:attr(data-ph);color:#b3bdcc}
+.demo .fi.ta{min-height:52px;align-items:flex-start;padding-top:8px;line-height:1.45}
+.demo .fi.typing{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,127,249,.16)}
+.demo .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.demo .f3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.demo .cb{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid #e3e9f2;border-radius:8px;font-size:13px;color:var(--navy)}
+.demo .cb i{width:16px;height:16px;border-radius:4px;border:2px solid #c3cddb;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;color:#fff;font-weight:700}
+.demo .cb.on{border-color:#b9d2ff;background:#f2f7ff}
+.demo .cb.on i{background:var(--blue);border-color:var(--blue)}
+.demo .cb.on i::after{content:'✓'}
+.demo .map{height:128px;border-radius:10px;position:relative;overflow:hidden;background:#e8eef5;background-image:linear-gradient(#d7e0ea 2px,transparent 2px),linear-gradient(90deg,#d7e0ea 2px,transparent 2px),linear-gradient(35deg,transparent 46%,#f8d58a 46%,#f8d58a 52%,transparent 52%);background-size:42px 42px,42px 42px,100% 100%}
+.demo .pinm{position:absolute;left:50%;top:50%;font-size:30px;transform:translate(-50%,-100%);opacity:0}
+.demo .map.drop .pinm{animation:drop .5s forwards}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-180%)}to{opacity:1;transform:translate(-50%,-100%)}}
+.demo .gps{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.demo .pz{height:62px;border-radius:9px;border:1.5px dashed #c9d3e2;display:flex;align-items:flex-end;padding:6px 8px;font-size:11px;font-weight:600;color:var(--t3);background:#fafbfd;transition:background .3s}
+.demo .pz.on{border:0;color:#fff}
+.demo .pz.on.bf{background:linear-gradient(135deg,#7a6a58,#3d342b)}
+.demo .pz.on.af{background:linear-gradient(135deg,#3fbf86,#11724a)}
+.demo .sig{height:58px;border:1px solid #d9e1ec;border-radius:8px;position:relative;background:#fff}
+.demo .sig svg{position:absolute;left:8px;top:2px;width:150px;height:40px}
+.demo .sig path{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420}
+.demo .sig.on path{transition:stroke-dashoffset .9s ease;stroke-dashoffset:0}
+.demo .sig span{position:absolute;left:8px;bottom:4px;font-size:10px;color:var(--t2)}
+/* toast + pdf */
+.demo .mtoast{position:absolute;right:16px;top:108px;z-index:6;max-width:330px;padding:11px 15px;border-radius:12px;background:var(--navy);color:#fff;font-size:13px;line-height:1.45;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateX(130%);transition:transform .35s}
+.demo .mtoast.on{transform:none}
+.demo .pdf{position:absolute;left:0;right:0;top:44px;bottom:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(38,44,56,.86)}
+.demo .pdf.on{display:flex}
+.demo .pdf-pg{width:430px;background:#fff;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.4);padding:20px 24px;display:flex;flex-direction:column;gap:9px;font-size:11.5px;color:#2a3448;animation:pop .3s}
+.demo .pd-h{display:flex;align-items:center;gap:10px;padding-bottom:9px;border-bottom:2px solid var(--navy)}
+.demo .pd-h b{font-family:var(--fd);font-size:15px;color:var(--navy);display:block}
+.demo .pd-h small{font-size:10.5px;color:var(--t2)}
+.demo .pd-h .cs{margin-left:auto}
+.demo .pd-g{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}
+.demo .pd-g span,.demo .pd-s{display:block;font-size:9.5px;font-weight:600;letter-spacing:.8px;color:var(--t2)}
+.demo .pd-s{margin-top:2px}
+.demo .pd-f{margin-top:4px;padding-top:7px;border-top:1px solid #e3e9f2;font-size:9.5px;color:var(--t3);text-align:center}
+.demo .pdf-bar{font-family:var(--fm);font-size:13px;color:#fff;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:8px}
+/* cursor */
+.demo .dcur{position:absolute;left:0;top:0;z-index:20;width:30px;height:30px;pointer-events:none;opacity:0;transition:transform .6s cubic-bezier(.45,.05,.25,1),opacity .3s;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.demo .dcur.on{opacity:1}
+.demo .dcur svg{width:30px;height:30px;display:block}
+.demo .rip{position:absolute;z-index:19;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid var(--blue);pointer-events:none;animation:rip .55s forwards}
+@keyframes rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+
+.demo .dtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);flex:0 0 auto}
+.demo .dt{padding:10px 8px;border-radius:10px;text-align:center;font-family:var(--fd);font-size:16.5px;font-weight:700;color:var(--t2);cursor:pointer}
+.demo .dt.on{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(22,35,63,.25)}
+.demo .ph-who{text-align:center;font-size:11.5px;font-weight:600;padding:4px;background:#ecfaf1;color:#06a84a;transition:background .3s}
+.demo .ph-who.mgr{background:#e6efff;color:#1f5fd0}
+.demo .bb.l,.demo .bb.f{align-self:flex-end;width:160px;height:92px;padding:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;gap:4px}
+.demo .bb.l{color:#16233f;background:#e8eef5;background-image:linear-gradient(#d2dbe6 2px,transparent 2px),linear-gradient(90deg,#d2dbe6 2px,transparent 2px);background-size:26px 26px}
+.demo .bb.f{height:64px;background:#fff;color:#1d2433}
+.demo .bb.l span,.demo .bb.f span{font-size:24px}
+.demo .bb.cardx{width:86%;padding:0;overflow:hidden}
+.demo .fx-h{background:var(--navy);color:#fff;padding:8px 12px;font-weight:700}
+.demo .fx-b{padding:9px 12px;font-size:12.5px;line-height:1.5}
+.demo .fx-a{display:flex;flex-direction:column;gap:5px;padding:0 10px 10px}
+.demo .fx-a span{text-align:center;padding:6px;border-radius:8px;border:1px solid #dfe5ee;font-size:12.5px;font-weight:600;color:var(--blue);transition:transform .12s}
+.demo .fx-a .ok{background:var(--green);border-color:var(--green);color:#fff}
+.demo .s-FORWARDED,.demo .s-SUBMITTED{background:#ece9ff;color:#5b47e0}
+
+/* judge trial kit */
+.kit .kfl{list-style:none;display:flex;flex-direction:column;gap:13px;margin-top:16px}
+.kit .kfl li{display:grid;grid-template-columns:32px 150px 1fr;gap:12px;align-items:start;padding-left:0;font-size:17px;line-height:1.45}
+.kit .kfl li::before{display:none}
+.kit .kfl .n{width:30px;height:30px;border-radius:9px;background:var(--c);color:#fff;font-family:var(--fm);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
+.kit .kfl .r{font-weight:700;color:var(--navy);font-size:16px;padding-top:3px}
+.kit .kfl li > span:last-child{padding-top:2px}
+.kit-q{display:flex;align-items:center;gap:22px}
+.kit-q img{width:128px;height:128px;border-radius:14px;border:1px solid var(--bd);padding:8px;background:#fff;flex:0 0 auto}
+.kit-l{display:flex;align-items:flex-end;gap:12px;font-size:18px;color:var(--t1);margin-top:10px}
+.kit-l span{flex:1;border-bottom:2px dotted var(--t3);height:26px}
+.kit .tbl td{font-size:17px;padding:10px 12px;line-height:1.4}
+.kit .tbl th{padding:10px 12px}
+
+/* timeline (vertical) */
+.tl{position:relative;display:flex;flex-direction:column;gap:30px;padding-left:34px}
+.tl::before{content:'';position:absolute;left:10px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--green),var(--orange),var(--purple))}
+.tl .it{position:relative}
+.tl .it::before{content:'';position:absolute;left:-32px;top:6px;width:19px;height:19px;border-radius:50%;background:#fff;border:4px solid var(--c,var(--blue))}
+.tl .d{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--t2);font-weight:600}
+.tl .x{margin-top:6px;font-family:var(--fd);font-size:24px;font-weight:700;color:var(--navy);line-height:1.35}
+.tl .y{margin-top:4px;font-size:19px;color:var(--t1);line-height:1.5}
+
+/* ═════════ DARK (หน้า Login Instance 2) ═════════ */
+.dark{background:radial-gradient(120% 100% at 20% 0%,#10203f,#070d1a 62%);color:#eaf1ff}
+.dark .orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.dark .orb.a{width:760px;height:760px;left:-200px;top:-240px;background:#2d7ff9;opacity:.5}
+.dark .orb.b{width:620px;height:620px;right:-160px;bottom:-220px;background:#f5920b;opacity:.36}
+.dark .orb.c{width:560px;height:560px;left:46%;top:36%;background:#6d5cff;opacity:.32}
+.gl{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);border-radius:30px;
+  backdrop-filter:blur(24px) saturate(150%);box-shadow:0 24px 70px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.24)}
+.dark .mono{font-family:var(--fm);color:#93a6c8;font-size:16px;letter-spacing:1.6px}
+.fc text{font-family:var(--fm);fill:#93a6c8;font-size:15px;letter-spacing:.8px}
+.fc .lbl{fill:#eaf1ff;font-size:18px;font-family:var(--fb);letter-spacing:0;font-weight:600}
+.fc .nd{fill:rgba(90,162,255,.14);stroke:#5aa2ff;stroke-width:2;filter:drop-shadow(0 0 9px rgba(90,162,255,.4))}
+.fc .nd.o{fill:rgba(255,171,61,.14);stroke:#ffab3d;filter:drop-shadow(0 0 9px rgba(255,171,61,.4))}
+.fc .wire{fill:none;stroke:#5aa2ff;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.fc .wire.r{stroke:rgba(255,255,255,.32);stroke-dasharray:6 7}
+.slide.active .fc .wire:not(.r){animation:draw .9s cubic-bezier(.6,0,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fc .tok{fill:#ffab3d;filter:drop-shadow(0 0 8px #ffab3d)}
+.btnx{display:inline-flex;align-items:center;gap:12px;height:62px;padding:0 34px;border-radius:16px;border:1px solid rgba(255,255,255,.3);color:#fff;font-family:var(--fb);font-weight:600;font-size:20px;cursor:pointer;
+  background:linear-gradient(135deg,rgba(90,162,255,.95),rgba(45,105,235,.92));box-shadow:0 12px 30px rgba(45,127,249,.38),inset 0 1px 0 rgba(255,255,255,.4)}
+.dchip{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font-size:18px;color:#dce8ff}
+.dchip i{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+.dcard{padding:30px 32px;border-radius:24px}
+.dcard .dn{font-family:var(--fm);font-size:15px;letter-spacing:1.8px;color:var(--orange2);font-weight:600}
+.dcard .tt{margin-top:10px;font-family:var(--fd);font-size:32px;font-weight:700;color:#fff;line-height:1.25}
+.dcard .dd{margin-top:8px;font-size:19px;color:#a9bbd9;line-height:1.5}
+
+/* ═════════ PROBLEM NUMBER ═════════ */
+.qn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--red);color:#fff;font-family:var(--fm);font-weight:600;font-size:17px;margin-right:12px;vertical-align:4px}
+
+/* ═════════ WORKFLOW (Solution · ออโตเมชั่น) ═════════ */
+.wf{flex:1;min-height:0;display:grid;grid-template-columns:250px 1fr;grid-template-rows:auto auto auto;align-content:space-evenly;gap:26px 28px}
+.wf-lb{display:flex;align-items:center;gap:14px;padding:0 4px}
+.wf-lb .ic{width:52px;height:52px;font-size:25px;border-radius:14px}
+.wf-lb b{display:block;font-family:var(--fd);font-size:20px;color:var(--navy);line-height:1.3}
+.wf-lb small{display:block;font-size:14.5px;color:var(--t2);line-height:1.4;margin-top:2px}
+.wf-src{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.wf-in{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--bd);box-shadow:0 6px 16px rgba(31,56,110,.07)}
+.wf-in .ic{width:46px;height:46px;font-size:22px;border-radius:12px}
+.wf-in b{display:block;font-family:var(--fd);font-size:18px;color:var(--navy);line-height:1.25}
+.wf-in small{font-size:14px;color:var(--t2)}
+.wf-in::after{content:'';position:absolute;right:-29px;top:50%;width:28px;height:3px;background:var(--blue2)}
+.wf-steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-self:center}
+.wf-track{position:absolute;left:calc((100% - 72px)/10);right:calc((100% - 72px)/10);top:43px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue2),var(--blue))}
+.wf-tok{position:absolute;top:-7px;left:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 6px rgba(245,146,11,.22),0 0 18px var(--orange);opacity:0}
+.slide.active .wf-tok{animation:wfTok 7.5s linear infinite}
+@keyframes wfTok{0%{left:0;opacity:1}66.66%{left:100%;opacity:1}72%,100%{left:100%;opacity:0}}
+.ws{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 4px}
+.ws .dot{width:90px;height:90px;border-radius:50%;background:#fff;border:3px solid var(--blue);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 8px 20px rgba(45,127,249,.18)}
+.slide.active .ws .dot{animation:wsOn 7.5s infinite;animation-delay:calc(var(--i)*1.25s)}
+@keyframes wsOn{0%,14%{background:var(--blue);color:#fff;transform:scale(1.08);box-shadow:0 0 0 12px rgba(45,127,249,.16),0 12px 28px rgba(45,127,249,.35)}22%,100%{background:#fff;color:var(--blue);transform:none}}
+.ws .n{margin-top:14px;font-family:var(--fm);font-size:13px;font-weight:600;letter-spacing:1.5px;color:var(--t3)}
+.ws .t{margin-top:2px;font-family:var(--fd);font-size:26px;font-weight:700;color:var(--navy)}
+.ws .d{margin-top:6px;font-size:17px;color:var(--t2);line-height:1.45;min-height:50px}
+.ws .fx{margin-top:12px;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--t2)}
+.ws .fx b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:var(--red);color:#fff;font-family:var(--fm);font-size:13px}
+.wf-nt{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.nb{position:relative;padding:11px 14px;border-radius:14px 14px 14px 4px;background:#fff;border:1px solid #bfe9cf;font-size:15.5px;line-height:1.45;color:var(--t1);box-shadow:0 4px 12px rgba(6,199,85,.08)}
+.nb::before{content:'LINE · แจ้งลูกค้า';display:block;font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:1px;color:#06a84a;margin-bottom:3px}
+.nb.plan{background:transparent;border:2px dashed #cfd8e6;box-shadow:none;color:var(--t2)}
+.nb.plan::before{content:'แผน PHASE 2';color:var(--t3)}
+.slide.active .nb:not(.plan){animation:nbOn 7.5s infinite;animation-delay:calc(var(--i)*1.25s + .35s)}
+@keyframes nbOn{0%{transform:translateY(6px);border-color:#06C755;box-shadow:0 0 0 0 rgba(6,199,85,.55)}8%{transform:none;box-shadow:0 0 0 10px rgba(6,199,85,0)}16%{border-color:#06C755}24%,100%{transform:none;border-color:#bfe9cf}}
+.wf-db{position:relative;display:flex;align-items:center;gap:22px;padding:22px 28px;border-radius:20px;background:linear-gradient(135deg,#16233f,#243a63);color:#fff;box-shadow:0 14px 30px rgba(22,35,63,.25)}
+.wf-db .ic{background:rgba(255,255,255,.12);color:#fff}
+.wf-db b{display:block;font-family:var(--fd);font-size:24px}
+.wf-db p{font-size:17px;color:#b9c9e6;margin-top:2px}
+.wf-db .chips{margin-left:auto;display:flex;gap:10px;flex:0 0 auto}
+.wf-db .chips span{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:15px;font-weight:600}
+.wf-db .taps{position:absolute;left:0;right:0;top:-8px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;pointer-events:none}
+.wf-db .taps i{justify-self:center;width:16px;height:16px;border-radius:50%;background:#5aa2ff;border:3px solid #e9eef8}
+.slide.active .wf-db .taps i{animation:tap 7.5s infinite;animation-delay:calc(var(--i)*1.25s + .6s)}
+@keyframes tap{0%,10%{background:var(--orange);box-shadow:0 0 0 8px rgba(245,146,11,.25)}18%,100%{background:#5aa2ff;box-shadow:none}}
+
+/* ═════════ INFOGRAPHIC (emoji) ═════════ */
+.emb{width:78px;height:78px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:40px;line-height:1;background:color-mix(in srgb,var(--c,var(--blue)) 12%,#fff);flex:0 0 auto}
+.emb.lg{width:112px;height:112px;border-radius:50%;font-size:56px;box-shadow:0 0 0 9px color-mix(in srgb,var(--c,var(--blue)) 6%,transparent)}
+.eq{display:grid;grid-template-columns:1fr 64px 1fr 64px 1fr;align-items:stretch}
+.eq .op{display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:54px;font-weight:700;color:var(--t3)}
+.eq .op.ar{font-size:40px;color:var(--blue2)}
+.ig{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 32px 30px}
+.ig .k{margin-top:18px;font-family:var(--fm);font-size:14px;font-weight:600;letter-spacing:2px;color:var(--c)}
+.ig h4{margin-top:4px}
+.ig p{margin-top:10px;font-size:21px;line-height:1.5}
+.ig .ex{margin-top:28px;width:100%;padding:14px 18px;border-radius:14px;background:#f4f7fc;border:1px dashed #cfd8e6;font-size:17.5px;color:var(--t1);line-height:1.5;text-align:left}
+.ig .ex b{display:block;font-family:var(--fm);font-size:12px;letter-spacing:1.5px;color:var(--t2);margin-bottom:4px;font-weight:600}
+.ig.hl{box-shadow:0 0 0 3px var(--c),0 16px 34px rgba(109,92,255,.16)}
+.rl{display:flex;align-items:center;gap:16px}
+.rl .r{flex:1;display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:16px;background:#fff;border:1px solid var(--bd)}
+.rl .r .e{font-size:38px;line-height:1}
+.rl .r b{display:block;font-family:var(--fd);font-size:21px;color:var(--navy);line-height:1.3}
+.rl .r span{font-size:16.5px;color:var(--t2);line-height:1.4}
+.rl .ar{font-size:26px;color:var(--t3)}
+.af{display:flex;align-items:center;gap:14px}
+.af .nd2{flex:1;justify-content:center;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;background:#fff;border:1px solid var(--bd);font-family:var(--fd);font-weight:700;font-size:19px;color:var(--navy);white-space:nowrap}
+.af .nd2 span{font-size:24px;line-height:1}
+.af .nd2 small{font-family:var(--fb);font-weight:500;font-size:14px;color:var(--t2)}
+.af .ar{color:var(--t3);font-size:22px}
+.pl{display:flex;flex-direction:column;justify-content:center;padding:30px 30px}
+.pl .ph{display:flex;align-items:center;gap:18px}
+.pl .k,.stg .k{font-family:var(--fm);font-size:13px;font-weight:600;letter-spacing:2px;color:var(--c)}
+.pl h4{font-size:26px}
+.pl .its{margin-top:28px;display:flex;flex-direction:column;gap:16px}
+.pl .it{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;background:#f5f8fc;font-size:21px;color:var(--t1);line-height:1.4}
+.pl .it span{font-size:24px;flex:0 0 auto;width:30px;text-align:center;line-height:1}
+.stg{display:flex;flex-direction:column;justify-content:center;padding:30px 32px}
+.stg .ph{display:flex;align-items:center;gap:18px}
+.stg h4{font-size:26px;line-height:1.25}
+.stg ul{margin-top:26px;gap:16px}
+.stg li{font-size:21px}
+.stg .sts{margin-top:28px;align-self:flex-start}
+.tk{display:flex;gap:20px;align-items:center;padding:24px 28px}
+.tk .emb{width:66px;height:66px;font-size:34px;border-radius:18px}
+.tk h4{font-size:25px}
+.tk p{margin-top:6px;font-size:19px;line-height:1.5}
+.cc{display:flex;flex-direction:column;padding:36px 36px;color:#fff;background:linear-gradient(150deg,#1b2a4d,#3a2f8f);border-color:rgba(255,255,255,.2)}
+.cc .emb{background:rgba(255,255,255,.12)}
+.cc .k{margin-top:22px;font-family:var(--fm);font-size:14px;font-weight:600;letter-spacing:2px;color:#b9b2ff}
+.cc h3{font-family:var(--fd);font-size:46px;font-weight:700;line-height:1.1;margin-top:6px}
+.cc p{margin-top:16px;font-size:20px;line-height:1.6;color:#d5dcf2}
+.cc .sk{margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cc .sk span{padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-family:var(--fm);font-size:14px;font-weight:600;letter-spacing:.5px}
+.cc .sk i{font-style:normal;color:#9fb0d6}
+.gv{display:flex;align-items:center;gap:22px;padding:22px 30px}
+.gv .e{font-size:36px;line-height:1}
+.gv p{font-size:20px}
+
+/* ═════════ NOTES / HUD ═════════ */
+#notes{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(1120px,94vw);max-height:42vh;overflow:auto;z-index:50;display:none;
+  background:rgba(10,18,36,.95);color:#e6eeff;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px 26px;font-size:18px;line-height:1.75;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#notes.on{display:block}
+#notes h5{font-family:var(--fm);font-size:13px;letter-spacing:1.5px;color:#ffab3d;margin-bottom:8px;display:flex;justify-content:space-between}
+#hint{position:fixed;right:14px;bottom:10px;z-index:40;font-family:var(--fm);font-size:12px;color:rgba(255,255,255,.32)}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;background:#fff;height:auto}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;width:1920px;height:auto;overflow:visible;background:none}
+  .slide{position:relative;visibility:visible!important;animation:none!important;width:1920px;height:1080px;page-break-after:always;break-after:page}
+  .fc .wire{stroke-dashoffset:0!important;animation:none!important}
+  .wf *{animation:none!important}
+  #notes,#hint{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- ═══════════════════ 01 COVER ═══════════════════ -->
+<section class="slide dark" data-title="ปก" data-time="0:15">
+  <i class="orb a"></i><i class="orb b"></i><i class="orb c"></i>
+  <div style="position:absolute;left:120px;right:120px;top:110px;bottom:110px;display:grid;grid-template-columns:1fr 1.08fr;gap:30px">
+    <div class="gl" style="display:flex;align-items:center;justify-content:center;padding:30px">
+      <svg class="fc" viewBox="0 0 760 820" width="100%" height="100%">
+        <rect class="nd" x="40" y="30" width="300" height="74" rx="37"/><text class="lbl" x="190" y="74" text-anchor="middle">ทีมงาน · Web App</text>
+        <rect class="nd o" x="420" y="30" width="300" height="74" rx="37"/><text class="lbl" x="570" y="74" text-anchor="middle">ลูกค้า · LINE OA</text>
+        <path class="wire" style="--d:.1s" pathLength="1" d="M190 104 V140 Q190 160 210 160 H360 Q380 160 380 180 V196"/>
+        <path class="wire" style="--d:.1s" pathLength="1" d="M570 104 V140 Q570 160 550 160 H400 Q380 160 380 180 V196"/>
+        <rect class="nd" x="210" y="196" width="340" height="80" rx="16"/><text class="lbl" x="380" y="232" text-anchor="middle">รับเรื่อง · ออกเลขที่งาน</text><text x="380" y="260" text-anchor="middle">01 INTAKE</text>
+        <path class="wire" style="--d:.5s" pathLength="1" d="M380 276 V318"/>
+        <path class="nd o" d="M380 318 L500 392 L380 466 L260 392 Z"/><text class="lbl" x="380" y="388" text-anchor="middle">อนุมัติ</text><text x="380" y="414" text-anchor="middle">PIN</text>
+        <path class="wire r" pathLength="1" d="M260 392 H120 V236 H210"/><text x="112" y="320" text-anchor="end" transform="rotate(-90 112 320)">RETURN</text>
+        <path class="wire" style="--d:.9s" pathLength="1" d="M380 466 V508"/>
+        <rect class="nd" x="210" y="508" width="340" height="80" rx="16"/><text class="lbl" x="380" y="544" text-anchor="middle">มอบหมาย · จัดตารางงาน</text><text x="380" y="572" text-anchor="middle">03 DISPATCH</text>
+        <path class="wire" style="--d:1.3s" pathLength="1" d="M380 588 V630"/>
+        <rect class="nd" x="210" y="630" width="340" height="80" rx="16"/><text class="lbl" x="380" y="666" text-anchor="middle">ปฏิบัติงาน · Check-in</text><text x="380" y="694" text-anchor="middle">04 ON-SITE</text>
+        <path class="wire" style="--d:1.7s" pathLength="1" d="M550 670 H640 V770 H560"/>
+        <rect class="nd o" x="210" y="740" width="350" height="64" rx="32"/><text class="lbl" x="385" y="780" text-anchor="middle">รายงาน · หนังสือรับประกัน</text>
+        <circle class="tok" r="9"><animateMotion dur="5s" repeatCount="indefinite" path="M570 104 V140 Q570 160 550 160 H400 Q380 160 380 180 V700 H640 V770 H560"/></circle>
+      </svg>
+    </div>
+    <div class="gl" style="padding:64px 64px;display:flex;flex-direction:column;justify-content:center">
+      <div style="width:140px;height:98px;border-radius:22px;background:#fff url(assets/logo.jpg) center/80% no-repeat;box-shadow:0 12px 30px rgba(0,0,0,.35)"></div>
+      <div class="mono" style="margin-top:34px">TEAM CYBERX · SERVICE AND SUPPORT</div>
+      <div style="font-family:var(--fd);font-size:120px;font-weight:700;line-height:1;margin-top:12px;letter-spacing:-1px">Service<span style="color:#ffab3d">MS</span></div>
+      <div style="font-size:31px;color:#c5d4ef;margin-top:18px;line-height:1.45">ระบบบริหารงานบริการหลังการขายและซ่อมบำรุง</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:34px">
+        <span class="dchip"><i></i>ใช้งานภายในหน่วยงาน Service &amp; Maintenance</span>
+        <span class="dchip">Web Application + LINE OA</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:22px;margin-top:46px">
+        <button class="btnx" onclick="go(1)">เริ่มการนำเสนอ <span>→</span></button>
+        <span class="mono" style="font-size:14px">PRECISE GOT DIGITAL &amp; AI, AUTOMATION TALENT</span>
+      </div>
+    </div>
+  </div>
+  <div class="notes">เรียนคณะกรรมการและผู้เข้าร่วมทุกท่าน ผม<b>[ชื่อผู้นำเสนอ]</b> ตัวแทนทีม CyberX ขอนำเสนอผลงาน <b>ServiceMS</b> ระบบบริหารงานบริการหลังการขายและซ่อมบำรุง ซึ่งพัฒนาขึ้นจากงานจริงของหน่วยงาน และขณะนี้อยู่ระหว่างการใช้งานภายในครับ</div>
+</section>
+
+<!-- ═══════════════════ 02 CHALLENGE ═══════════════════ -->
+<section class="slide app" data-nav="challenge" data-title="ปัญหาในการบริหารงาน Service and Support" data-crumb="บทนำ" data-time="0:35">
+  <div class="body">
+    <div>
+      <div class="kick">The Challenge</div>
+      <div class="lead">ปัญหาในการบริหารงาน <span class="o">Service and Support</span></div>
+      <div class="sub">งานบริการทั้งหมดยังไม่มีระบบรองรับ ตั้งแต่การรับมอบหมายงาน การประสานงานกับลูกค้า การจัดทีม จนถึงการเก็บข้อมูล</div>
+    </div>
+    <div class="grid g2" style="flex:1">
+      <div class="card col mid" style="--c:var(--red)"><div class="row" style="gap:24px;align-items:flex-start"><div class="ic"><i class="ico" data-i="clipboard"></i></div><div><h4><span class="qn">1</span>ไม่มีระบบการรับมอบหมายงาน</h4><p style="margin-top:8px">งาน 115 kV LBS, EV Charger และงาน Service Warranty ทั้งหมดที่ได้รับจากฝ่ายบริหาร ไม่มีระบบรับและติดตามการมอบหมายงาน</p><div style="margin-top:14px"><span class="tag">ฝ่ายบริหาร → ทีม Service</span></div></div></div></div>
+      <div class="card col mid" style="--c:var(--red)"><div class="row" style="gap:24px;align-items:flex-start"><div class="ic"><i class="ico" data-i="phone"></i></div><div><h4><span class="qn">2</span>ลูกค้าไม่มีช่องทางประสานงานที่เป็นทางการ</h4><p style="margin-top:8px">งานที่ฝ่ายโครงการส่งมอบให้ลูกค้าแล้ว ไม่มีระบบแจ้งเรื่องหรือแจ้งซ่อม ลูกค้าต้องติดต่อผ่านบุคคลที่รู้จัก หากติดต่อไม่ได้ เรื่องจะไม่มีผู้รับผิดชอบ และส่งผลเสียต่อหน่วยงาน</p><div style="margin-top:14px"><span class="tag">ลูกค้า</span></div></div></div></div>
+      <div class="card col mid" style="--c:var(--red)"><div class="row" style="gap:24px;align-items:flex-start"><div class="ic"><i class="ico" data-i="calendar"></i></div><div><h4><span class="qn">3</span>การวางแผนกำลังคน</h4><p style="margin-top:8px">เมื่อได้รับงานจากลูกค้า ไม่มีระบบจัดการทีมงานแบบ Real-time ทำให้เสี่ยงต่อการจัดทีมชนกัน</p><div style="margin-top:14px"><span class="tag">หัวหน้างาน</span></div></div></div></div>
+      <div class="card col mid" style="--c:var(--red)"><div class="row" style="gap:24px;align-items:flex-start"><div class="ic"><i class="ico" data-i="database"></i></div><div><h4><span class="qn">4</span>ไม่มีศูนย์กลางข้อมูล</h4><p style="margin-top:8px">ไม่มีระบบที่รวบรวมข้อมูลงานบริการไว้เป็นศูนย์กลาง และเรียกดูได้แบบ Real-time</p><div style="margin-top:14px"><span class="tag">ทุกฝ่าย</span></div></div></div></div>
+    </div>
+  </div>
+  <div class="notes">ปัญหาในการบริหารงาน Service and Support ของหน่วยงาน แบ่งได้เป็น 4 ด้านครับ<br>
+  — <b>1 ไม่มีระบบการรับมอบหมายงาน</b>: งาน 115 kV LBS, EV Charger และงาน Service Warranty ที่ได้รับจากฝ่ายบริหาร ไม่มีระบบรับและติดตามการมอบหมาย<br>
+  — <b>2 ลูกค้าไม่มีช่องทางประสานงานที่เป็นทางการ</b>: งานที่ส่งมอบแล้ว ลูกค้าต้องติดต่อผ่านบุคคลที่รู้จัก หากติดต่อไม่ได้ เรื่องจะไม่มีผู้รับผิดชอบ และส่งผลเสียต่อหน่วยงาน<br>
+  — <b>3 การวางแผนกำลังคน</b>: ไม่มีระบบจัดการทีมแบบ Real-time จึงเสี่ยงต่อการจัดทีมชนกัน<br>
+  — <b>4 ไม่มีศูนย์กลางข้อมูล</b>: ข้อมูลไม่ได้รวบรวมไว้ที่เดียว และเรียกดูแบบ Real-time ไม่ได้</div>
+</section>
+
+<!-- ═══════════════════ 03 SOLUTION ═══════════════════ -->
+<section class="slide app" data-nav="solution" data-title="Workflow ของระบบ" data-crumb="บทนำ" data-time="0:40">
+  <div class="body">
+    <div class="hd">
+      <div>
+        <div class="kick">The Solution · Workflow</div>
+        <div class="lead">Workflow ของระบบ <em>ตั้งแต่รับงานจนส่งมอบ</em></div>
+        <div class="sub">ทุกขั้นตอนเชื่อมกันอัตโนมัติ — สถานะเปลี่ยน ลูกค้าได้รับแจ้ง และข้อมูลถูกบันทึกเข้าศูนย์กลางทันที</div>
+      </div>
+      <span class="chip" style="flex:0 0 auto"><i class="ico" data-i="play"></i>ทำงานอัตโนมัติทุกขั้นตอน</span>
+    </div>
+    <div class="wf">
+      <div class="wf-src">
+        <div class="wf-in"><div class="ic" style="--c:var(--navy)"><i class="ico" data-i="building"></i></div><div><b>ฝ่ายบริหาร</b><small>มอบหมายงาน · Web App</small></div></div>
+        <div class="wf-in"><div class="ic" style="--c:var(--line)"><i class="ico" data-i="message"></i></div><div><b>ลูกค้า</b><small>แจ้งเรื่อง / แจ้งซ่อม · LINE</small></div></div>
+      </div>
+      <div class="wf-steps">
+        <div class="wf-track"><i class="wf-tok"></i></div>
+        <div class="ws" style="--i:0"><div class="dot"><i class="ico" data-i="inbox"></i></div><div class="n">STEP 01</div><div class="t">รับเรื่อง</div><div class="d">ออกเลขงาน (Job No.) อัตโนมัติ ทุกงานมีผู้รับผิดชอบ</div><div class="fx">แก้ปัญหา <b>1</b><b>2</b></div></div>
+        <div class="ws" style="--i:1"><div class="dot"><i class="ico" data-i="check"></i></div><div class="n">STEP 02</div><div class="t">อนุมัติ</div><div class="d">Manager อนุมัติผ่าน Web หรือ LINE + PIN</div><div class="fx">แก้ปัญหา <b>1</b></div></div>
+        <div class="ws" style="--i:2"><div class="dot"><i class="ico" data-i="users"></i></div><div class="n">STEP 03</div><div class="t">จัดทีม</div><div class="d">ตารางทีมแบบ Real-time ป้องกันการจัดทีมชนกัน</div><div class="fx">แก้ปัญหา <b>3</b></div></div>
+        <div class="ws" style="--i:3"><div class="dot"><i class="ico" data-i="pin"></i></div><div class="n">STEP 04</div><div class="t">ปฏิบัติงาน</div><div class="d">Check-in พิกัดหน้างาน พร้อมภาพก่อน–หลัง</div><div class="fx">แก้ปัญหา <b>4</b></div></div>
+        <div class="ws" style="--i:4"><div class="dot"><i class="ico" data-i="file"></i></div><div class="n">STEP 05</div><div class="t">ส่งมอบ</div><div class="d">Service Report และหนังสือรับประกัน PDF</div><div class="fx">แก้ปัญหา <b>4</b></div></div>
+      </div>
+      <div class="wf-lb"><div class="ic" style="--c:var(--line)"><i class="ico" data-i="message"></i></div><div><b>แจ้งลูกค้าอัตโนมัติ</b><small>ผ่าน LINE ทุกครั้งที่สถานะเปลี่ยน</small></div></div>
+      <div class="wf-nt">
+        <div class="nb" style="--i:0">ได้รับข้อมูลแล้ว · แจ้งผลการตรวจสอบเบื้องต้น</div>
+        <div class="nb" style="--i:1">อนุมัติแล้ว · แจ้งเลขงาน / เลขที่ใบสั่งงาน</div>
+        <div class="nb" style="--i:2">แจ้งทีมช่างผู้รับผิดชอบ และวันเข้าดำเนินการ</div>
+        <div class="nb" style="--i:3">แจ้งงานเสร็จสิ้นเรียบร้อย</div>
+        <div class="nb plan">ส่งเอกสารให้ลูกค้าผ่าน LINE OA</div>
+      </div>
+      <div class="wf-lb"><div class="ic" style="--c:var(--navy)"><i class="ico" data-i="database"></i></div><div><b>ศูนย์กลางข้อมูล</b><small>บันทึกทุกขั้นตอนอัตโนมัติ</small></div></div>
+      <div class="wf-db">
+        <div class="taps"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+        <div class="ic"><i class="ico" data-i="database"></i></div>
+        <div><b>ฐานข้อมูลกลาง · Real-time</b><p>ทุกฝ่ายเห็นข้อมูลชุดเดียวกัน · แก้ปัญหา 4</p></div>
+        <div class="chips"><span>Dashboard</span><span>Map Tracking</span><span>Activity Log</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">แนวทางแก้ไขของเราคือ <b>Workflow เดียวที่เชื่อมทุกฝ่าย</b> ตั้งแต่รับงานจนส่งมอบครับ<br>
+  — งานเข้าสู่ระบบได้ 2 ทาง: <b>ฝ่ายบริหาร</b>มอบหมายงานผ่าน Web App และ<b>ลูกค้า</b>แจ้งเรื่องหรือแจ้งซ่อมผ่าน LINE<br>
+  — จากนั้นทุกงานเดินตาม 5 ขั้นตอน: รับเรื่องพร้อมออกเลขงาน → Manager อนุมัติ → จัดทีมจากตาราง Real-time → ปฏิบัติงานพร้อม Check-in → ส่งมอบพร้อมรายงาน PDF<br>
+  — ทุกครั้งที่สถานะเปลี่ยน ลูกค้าได้รับแจ้งทาง LINE โดยอัตโนมัติ และข้อมูลทุกขั้นตอนถูกบันทึกเข้าฐานข้อมูลกลาง<br>
+  ป้ายสีแดงใต้แต่ละขั้นตอนระบุว่าขั้นตอนนั้นแก้ปัญหาข้อใดจากหน้าที่แล้วครับ</div>
+</section>
+
+<!-- ═══════════════════ 04 AI-ASSISTED DESIGN ═══════════════════ -->
+<section class="slide app" data-nav="aibuild" data-title="การนำ AI มาช่วยสร้างระบบ" data-crumb="ระบบ" data-time="0:35">
+  <div class="body">
+    <div>
+      <div class="kick">AI-Assisted Design</div>
+      <div class="lead">การนำ AI มาช่วย<em>สร้างระบบ</em></div>
+      <div class="sub">ทีมงานเป็นผู้รู้ปัญหาและกำหนดแนวทาง — AI ช่วยแปลงแนวคิดให้เป็น Workflow และระบบที่ใช้งานได้จริง</div>
+    </div>
+    <div class="eq" style="flex:1;min-height:0">
+      <div class="card ig" style="--c:var(--red)"><div class="emb lg">🧩</div><div class="k">PROBLEM</div><h4>ปัญหาหน้างาน</h4><p>ระบุปัญหาจากงานจริงของหน่วยงาน</p>
+        <div class="ex"><b>ตัวอย่าง</b>ลูกค้าแจ้งซ่อมผ่านบุคคลที่รู้จัก เรื่องตกหล่นและไม่มีผู้รับผิดชอบ</div></div>
+      <div class="op">+</div>
+      <div class="card ig" style="--c:var(--orange)"><div class="emb lg">💡</div><div class="k">IDEA</div><h4>แนวทางแก้ไข</h4><p>กำหนดวิธีแก้และกติกาการทำงาน</p>
+        <div class="ex"><b>ตัวอย่าง</b>เปิดช่องทาง LINE ให้ลูกค้าแจ้งเอง และ Manager อนุมัติก่อนมอบหมายงาน</div></div>
+      <div class="op">=</div>
+      <div class="card ig hl" style="--c:var(--purple)"><div class="emb lg">🔀</div><div class="k">WORKFLOW</div><h4>ขั้นตอนการทำงาน</h4><p>AI ช่วยออกแบบขั้นตอน สถานะ และสิทธิ์ผู้ใช้</p>
+        <div class="ex"><b>ตัวอย่าง</b>แจ้งซ่อม → อนุมัติ → มอบหมาย → ปิดงาน → รายงาน</div></div>
+    </div>
+    <div class="rl">
+      <div class="r"><span class="e">👷</span><div><b>ทีมงาน</b><span>รู้ปัญหาและกำหนดแนวทาง</span></div></div>
+      <span class="ar">➜</span>
+      <div class="r" style="border-color:#d6d0ff;background:#f6f4ff"><span class="e">🤖</span><div><b>AI · Claude Code</b><span>ออกแบบ Workflow และสร้างเป็นระบบ</span></div></div>
+      <span class="ar">➜</span>
+      <div class="r"><span class="e">✅</span><div><b>ทีมงาน</b><span>ทดสอบกับงานจริงและตรวจรับ</span></div></div>
+    </div>
+  </div>
+  <div class="notes">วิธีที่เรานำ AI มาช่วยสร้างระบบ สรุปได้เป็นสมการเดียวครับ <b>ปัญหา + แนวทางแก้ไข = Workflow</b><br>
+  — ทีมงานเป็นผู้รู้ปัญหาจากหน้างาน เช่น ลูกค้าแจ้งซ่อมผ่านคนรู้จักแล้วเรื่องตกหล่น<br>
+  — ทีมงานกำหนดแนวทาง เช่น เปิดช่องทาง LINE ให้ลูกค้าแจ้งเอง และให้ Manager อนุมัติก่อนมอบหมาย<br>
+  — จากนั้น AI ช่วยออกแบบเป็น Workflow พร้อมสถานะและสิทธิ์ผู้ใช้ แล้วสร้างเป็นระบบจริง<br>
+  สุดท้ายทีมงานเป็นผู้ทดสอบกับงานจริงและตรวจรับเสมอครับ</div>
+</section>
+
+<!-- ═══════════════════ 05 RELIABILITY ═══════════════════ -->
+<section class="slide app" data-nav="trust" data-title="ออกแบบให้เสถียร และตรวจสอบได้" data-crumb="ระบบ" data-time="0:35">
+  <div class="body">
+    <div class="hd">
+      <div>
+        <div class="kick">Reliability &amp; Auditability</div>
+        <div class="lead">ออกแบบให้ <em>เสถียร และตรวจสอบได้</em></div>
+      </div>
+    </div>
+    <div class="card" style="padding:20px 28px">
+      <div class="af">
+        <div class="foot" style="font-weight:600;letter-spacing:1px;width:140px;flex:0 0 auto">ARCHITECTURE</div>
+        <div class="nd2"><span>💬</span>LINE OA <small>ลูกค้า</small></div><span class="ar">➜</span>
+        <div class="nd2"><span>🖥️</span>Web Application <small>ทีมงาน</small></div><span class="ar">➜</span>
+        <div class="nd2"><span>⚡</span>Edge Function <small>Server</small></div><span class="ar">➜</span>
+        <div class="nd2"><span>🗄️</span>Supabase <small>Database</small></div>
+      </div>
+    </div>
+    <div class="grid g3" style="flex:1;min-height:0">
+      <div class="card bar pl" style="--c:var(--blue)">
+        <div class="ph"><div class="emb">🔐</div><div><div class="k">SECURITY</div><h4>ควบคุมสิทธิ์ที่ฝั่ง Server</h4></div></div>
+        <div class="its">
+          <div class="it"><span>👤</span>Permission Matrix ตามบทบาทผู้ใช้</div>
+          <div class="it"><span>🛡️</span>Row Level Security ทุกตาราง</div>
+          <div class="it"><span>🔑</span>PIN จัดเก็บแบบ Hash</div>
+          <div class="it"><span>📎</span>ไฟล์แนบจัดเก็บแบบ Private</div>
+        </div>
+      </div>
+      <div class="card bar pl" style="--c:var(--orange)">
+        <div class="ph"><div class="emb">⚙️</div><div><div class="k">STABILITY</div><h4>เสถียร ไม่สูญหาย</h4></div></div>
+        <div class="its">
+          <div class="it"><span>🚫</span>ป้องกันการอนุมัติซ้ำจากหลายช่องทาง</div>
+          <div class="it"><span>💾</span>รักษาข้อมูลเมื่อ Session หมดอายุ</div>
+          <div class="it"><span>🗂️</span>Backup ก่อน Deploy ทุกครั้ง</div>
+          <div class="it"><span>↩️</span>มีแผน Rollback รองรับ</div>
+        </div>
+      </div>
+      <div class="card bar pl" style="--c:var(--green)">
+        <div class="ph"><div class="emb">🔍</div><div><div class="k">AUDITABILITY</div><h4>ตรวจสอบย้อนหลังได้</h4></div></div>
+        <div class="its">
+          <div class="it"><span>🕒</span>Activity Log ทุกการเปลี่ยนสถานะ</div>
+          <div class="it"><span>📝</span>ประวัติแก้ไขเอกสาร (ค่าเดิม → ค่าใหม่)</div>
+          <div class="it"><span>✍️</span>การอนุมัติยืนยันตัวตนด้วย PIN</div>
+          <div class="it"><span>🔏</span>คุ้มครองข้อมูลส่วนบุคคลตาม PDPA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">ระบบออกแบบให้<b>เสถียรและตรวจสอบได้</b> โดยแยกชั้นชัดเจน ตั้งแต่ LINE OA และ Web Application ไปจนถึง Server และฐานข้อมูล<br>
+  — <b>ความปลอดภัย</b>: สิทธิ์ทั้งหมดควบคุมที่ฝั่ง Server และเปิด Row Level Security ทุกตาราง<br>
+  — <b>เสถียรภาพ</b>: ป้องกันการอนุมัติซ้ำ รักษาข้อมูลเมื่อ Session หมดอายุ และมี Backup กับแผน Rollback ทุกครั้งที่ Deploy<br>
+  — <b>การตรวจสอบ</b>: ทุกการเปลี่ยนสถานะและการแก้ไขเอกสารถูกบันทึกใน Activity Log และการอนุมัติยืนยันตัวตนด้วย PIN ครับ</div>
+</section>
+
+<!-- ═══════════════════ 06 FROM WORKFLOW TO WEB APP ═══════════════════ -->
+<section class="slide app" data-nav="improve" data-title="จาก Workflow สู่ระบบ Web App" data-crumb="การพัฒนาอย่างต่อเนื่อง" data-time="0:35">
+  <div class="body">
+    <div>
+      <div class="kick">Continuous Improvement</div>
+      <div class="lead">จาก Workflow <em>สู่ระบบ Web App</em></div>
+      <div class="sub">หลังการนำเสนอรอบแรก (15 ก.ย. 2569) ทีมพัฒนาระบบเพิ่มเติมอีก 8 ครั้ง จาก Feedback ของผู้ใช้งานจริง</div>
+    </div>
+    <div class="eq" style="flex:1;min-height:0">
+      <div class="card bar stg" style="--c:var(--blue)">
+        <div class="ph"><div class="emb">🛠️</div><div><div class="k">STAGE 01</div><h4>สร้างระบบ</h4></div></div>
+        <ul><li>แปลง Workflow เป็น Web App และ LINE OA</li><li>รองรับงาน 115 kV LBS, EV Charger และ Service Warranty</li><li>นำเสนอผลงานรอบแรก 15 ก.ย. 2569</li></ul>
+        <span class="sts ok">เสร็จสิ้น</span>
+      </div>
+      <div class="op ar">➜</div>
+      <div class="card bar stg" style="--c:var(--orange)">
+        <div class="ph"><div class="emb">🏢</div><div><div class="k">STAGE 02</div><h4>ทดลองใช้กับหน่วยงาน</h4></div></div>
+        <ul style="--c:var(--orange)"><li>ใช้งานภายในหน่วยงาน Service &amp; Maintenance</li><li>เพิ่มประเภทงาน SERVICE และบันทึก Warranty เมื่อปิดงาน</li><li>หน้า Login / Dashboard ใหม่ จัดเมนูตามขั้นตอนการทำงาน</li></ul>
+        <span class="sts plan">กำลังดำเนินการ</span>
+      </div>
+      <div class="op ar">➜</div>
+      <div class="card bar stg" style="--c:var(--green)">
+        <div class="ph"><div class="emb">🔐</div><div><div class="k">STAGE 03</div><h4>พัฒนาให้ปลอดภัย<br>และมีเสถียรภาพ</h4></div></div>
+        <ul style="--c:var(--green)"><li>Audit ระบบแจ้งเตือน LINE แก้ไข 15 จุด</li><li>Audit Workflow การลงทะเบียน แก้ไข 9 จุด</li><li>Approval แก้ไขเอกสารผ่าน LINE + PIN พร้อม Audit Log</li><li>ป้องกันข้อมูลสูญหายระหว่างอัปโหลด</li></ul>
+        <span class="sts nx">ต่อเนื่อง</span>
+      </div>
+    </div>
+    <div class="card" style="padding:22px 32px">
+      <div class="row" style="align-items:center;gap:22px">
+        <div class="ic" style="--c:var(--orange)"><i class="ico" data-i="bulb"></i></div>
+        <p style="font-size:21px"><b>Approval ผ่าน LINE + PIN</b> ซึ่งเริ่มจากงานซ่อม ได้พัฒนาเป็น <b>Reusable Pattern</b> ที่นำไปใช้กับงานอนุมัติประเภทอื่นในองค์กรได้</p>
+      </div>
+    </div>
+  </div>
+  <div class="notes">การพัฒนาของเราเดินจาก Workflow สู่ระบบ Web App ใน 3 ระยะครับ<br>
+  — <b>สร้างระบบ</b>: แปลง Workflow เป็น Web App และ LINE OA รองรับงาน 115 kV LBS, EV Charger และ Service Warranty<br>
+  — <b>ทดลองใช้กับหน่วยงาน</b>: ใช้งานจริงภายในหน่วยงาน และปรับตาม Feedback เช่น เพิ่มประเภทงาน SERVICE และจัดเมนูตามขั้นตอนการทำงาน<br>
+  — <b>พัฒนาให้ปลอดภัยและมีเสถียรภาพ</b>: Audit ระบบแจ้งเตือนและ Workflow การลงทะเบียน และเพิ่ม Approval การแก้ไขเอกสารผ่าน LINE + PIN<br>
+  หลังรอบแรก เราปรับปรุงต่อเนื่องอีก 8 ครั้ง และ Approval ผ่าน LINE + PIN ได้กลายเป็นรูปแบบที่นำไปใช้กับงานอนุมัติอื่นได้ครับ</div>
+</section>
+
+<!-- ═══════════════════ 07 AI FOR DEVELOPMENT ═══════════════════ -->
+<section class="slide app" data-nav="ai" data-title="AI ที่ใช้ในการสร้างและพัฒนาระบบ" data-crumb="การพัฒนาอย่างต่อเนื่อง" data-time="0:30">
+  <div class="body">
+    <div>
+      <div class="kick">AI for Development</div>
+      <div class="lead">AI ที่ใช้ใน<em>การสร้างและพัฒนาระบบ</em></div>
+    </div>
+    <div class="grid" style="grid-template-columns:.82fr 1.6fr;flex:1;min-height:0">
+      <div class="card cc">
+        <div class="emb lg">🤖</div>
+        <div class="k">AI CODING AGENT</div>
+        <h3>Claude Code</h3>
+        <p>ทำหน้าที่เสมือนทีมพัฒนา ให้ทีมช่างที่ไม่มีโปรแกรมเมอร์ สร้างและดูแลระบบระดับใช้งานจริงได้ด้วยตนเอง</p>
+        <div class="sk"><span>01 PROMPT</span><i>➜</i><span>02 BUILD</span><i>➜</i><span>03 MAINTAIN</span></div>
+      </div>
+      <div class="grid g2" style="gap:20px">
+        <div class="card tk" style="--c:var(--blue)"><div class="emb">🗂️</div><div><h4>ออกแบบระบบ</h4><p>โครงสร้างฐานข้อมูล สถานะงาน และสิทธิ์ผู้ใช้ จาก Workflow</p></div></div>
+        <div class="card tk" style="--c:var(--purple)"><div class="emb">🖥️</div><div><h4>เขียนโค้ด</h4><p>Web App, Backend (Edge Function) และเชื่อมต่อ LINE OA</p></div></div>
+        <div class="card tk" style="--c:var(--red)"><div class="emb">🔍</div><div><h4>ตรวจสอบโค้ด</h4><p>Audit ทั้งระบบ ค้นหาจุดเสี่ยงด้านความปลอดภัยและแก้ไข</p></div></div>
+        <div class="card tk" style="--c:var(--orange)"><div class="emb">🛠️</div><div><h4>ปรับปรุงตาม Feedback</h4><p>ลดรอบการพัฒนาจากระดับสัปดาห์เหลือระดับวัน</p></div></div>
+        <div class="card tk" style="--c:var(--green)"><div class="emb">🚀</div><div><h4>Deploy อย่างปลอดภัย</h4><p>Backup และแผน Rollback ทุกครั้ง · ดูแลระบบ 2 ชุดพร้อมกัน</p></div></div>
+        <div class="card tk" style="--c:var(--navy)"><div class="emb">📚</div><div><h4>จัดทำเอกสาร</h4><p>คู่มือผู้ใช้ 5 ฉบับ และเอกสารส่งมอบงาน 29 หัวข้อ</p></div></div>
+      </div>
+    </div>
+    <div class="card gv">
+      <span class="e">👤</span>
+      <p><b>หลักการกำกับดูแล</b> — AI ใช้ในขั้นตอนการสร้างและพัฒนาเท่านั้น ระบบทำงานด้วย Rule-based Logic ที่ตรวจสอบได้ และการอนุมัติเป็นการตัดสินใจของบุคคลเสมอ</p>
+    </div>
+  </div>
+  <div class="notes">AI ที่ทีมใช้ในการสร้างและพัฒนาระบบคือ <b>Claude Code</b> ซึ่งทำหน้าที่เสมือนทีมพัฒนาของทีมที่ไม่มีโปรแกรมเมอร์<br>
+  — ออกแบบโครงสร้างฐานข้อมูลและสิทธิ์ผู้ใช้จาก Workflow · เขียนโค้ด Web App, Backend และเชื่อมต่อ LINE<br>
+  — ตรวจสอบโค้ดทั้งระบบเพื่อหาจุดเสี่ยง · ปรับปรุงตาม Feedback ได้ในระดับวัน · Deploy พร้อม Backup และแผน Rollback · จัดทำคู่มือและเอกสารส่งมอบ<br>
+  ขณะเดียวกัน ทักษะของทีมก็พัฒนาจากการสั่งงาน AI ไปสู่การดูแลระบบได้เอง<br>
+  หลักการที่เรายึดถือคือ AI ใช้ในขั้นตอนการสร้างและพัฒนาเท่านั้น ส่วนการอนุมัติเป็นการตัดสินใจของบุคคลเสมอครับ</div>
+</section>
+
+<!-- ═══════════════════ 09 SCALE ═══════════════════ -->
+<section class="slide app" data-nav="scale" data-title="การขยายผล" data-crumb="ก้าวต่อไป" data-time="0:35">
+  <div class="body">
+    <div class="hd">
+      <div>
+        <div class="kick">Roadmap</div>
+        <div class="lead">แผนขยายผลสู่หน่วยงานใหม่ <em>2027 – 2028</em></div>
+      </div>
+      <div class="chip" style="flex:0 0 auto"><i class="ico" data-i="package"></i>โครงสร้างพร้อมขยายผล · ติดตั้งระบบชุดใหม่ได้ภายใน 2 วัน</div>
+    </div>
+    <div class="grid g2 phase" style="flex:1">
+      <div class="card bar col" style="--c:var(--blue)">
+        <div class="row" style="align-items:center;gap:20px">
+          <div class="pn">PHASE 1</div>
+          <div><div class="py">2027 <small>พ.ศ. 2570</small></div><h4>สร้างความมั่นคงของระบบ</h4></div>
+        </div>
+        <ul>
+          <li><b>นำไปใช้งานจริงในระดับหน่วยงาน</b> และปรับปรุงจุดที่ยังมีข้อผิดพลาด</li>
+          <li><b>Data Category Management</b> จัดการประเภทของข้อมูลให้เหมาะสมกับระบบ</li>
+          <li><b>ย้ายโค้ดเข้าสู่ Repository กลาง</b> และใช้งานบนโดเมนของบริษัทฯ</li>
+          <li><b>พัฒนาระบบ Predictive Maintenance</b> จากประวัติงานบริการ</li>
+        </ul>
+      </div>
+      <div class="card bar col" style="--c:var(--orange)">
+        <div class="row" style="align-items:center;gap:20px">
+          <div class="pn" style="background:var(--orange)">PHASE 2</div>
+          <div><div class="py">2028 <small>พ.ศ. 2571</small></div><h4>ยกระดับความน่าเชื่อถือต่อลูกค้า</h4></div>
+        </div>
+        <ul style="--c:var(--orange)">
+          <li><b>LINE Official Account ของหน่วยงาน</b> ลงทะเบียนผ่าน Rich Menu + LIFF Form</li>
+          <li><b>ส่งเอกสารให้ลูกค้าผ่าน LINE OA</b> ใบแจ้งซ่อม ใบส่งมอบงาน และหนังสือรับประกัน</li>
+          <li><b>แจ้งเตือนผู้เกี่ยวข้อง</b> แยกตามความรับผิดชอบ</li>
+          <li><b>AI Chatbot</b> ให้คำแนะนำเบื้องต้นสำหรับงานพื้นฐาน</li>
+          <li><b>ใช้งานระบบ Predictive Maintenance</b> กับงานบริการลูกค้า</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="notes">แผนการขยายผลแบ่งเป็น 2 Phase<br>
+  — <b>Phase 1 ปี 2027 สร้างความมั่นคงของระบบ</b>: นำไปใช้งานจริงในระดับหน่วยงานและปรับปรุงจุดที่ยังมีข้อผิดพลาด จัดการประเภทของข้อมูลให้เหมาะสม ย้ายโค้ดเข้าสู่ Repository กลางและใช้งานบนโดเมนของบริษัทฯ รวมถึงพัฒนาระบบ Predictive Maintenance<br>
+  — <b>Phase 2 ปี 2028 ยกระดับความน่าเชื่อถือต่อลูกค้า</b>: เปิด LINE Official Account ของหน่วยงาน ส่งใบแจ้งซ่อม ใบส่งมอบงาน และหนังสือรับประกันให้ลูกค้าผ่าน LINE แจ้งเตือนผู้เกี่ยวข้องตามความรับผิดชอบ เพิ่ม AI Chatbot สำหรับงานพื้นฐาน และนำระบบ Predictive มาใช้งานจริง<br>
+  ทั้งนี้ โครงสร้างระบบรองรับการขยายผลแล้ว โดยเราเคยติดตั้งระบบชุดใหม่ที่แยกอิสระทั้งชุดได้ภายใน 2 วันครับ</div>
+</section>
+
+<!-- ═══════════════════ LIVE DEMO (คลิกแล้วทำงานอัตโนมัติ · หน้าจอจำลอง ข้อมูลตัวอย่าง) ═══════════════════ -->
+<section class="slide app" data-nav="trial" data-title="Demo การทำงานของระบบ" data-crumb="ทดลองใช้งาน" data-time="1:30">
+  <div class="body">
+    <div class="hd">
+      <div><div class="kick">Live Demo · Click to Automate</div><div class="lead">การทำงานของระบบ <em>ลงทะเบียน → แจ้งซ่อม</em></div></div>
+      <div class="dctl">
+        <button class="dbtn pri" data-demo="play"><i class="ico" data-i="play"></i><span>เล่นอัตโนมัติ</span></button>
+        <button class="dbtn" data-demo="next">ขั้นถัดไป<i class="ico" data-i="chev"></i></button>
+        <button class="dbtn" data-demo="reset"><i class="ico" data-i="reset"></i>เริ่มใหม่</button>
+      </div>
+    </div>
+    <div class="demo" id="demo">
+      <div class="dg" id="dg"></div>
+      <div class="phone"><div class="ph-in">
+        <div class="ph-top"><div class="ph-st"><span>9:41</span><span>5G ▮▮▮</span></div>
+          <div class="ph-hd"><span style="font-size:22px;color:#6b7d99">‹</span><span class="ph-av"></span><div><b>Service Bot</b><small>LINE Official Account</small></div></div><div class="ph-who" id="pwho">📱 มือถือของลูกค้า</div></div>
+        <div class="ph-chat" id="pchat"></div>
+        <div class="ph-qr" id="pqr"></div>
+        <div class="ph-bar"><span class="ph-plus" id="pplus">＋</span><span class="ph-field" id="pinput"></span><span class="ph-send" id="psend">➤</span></div>
+      </div></div>
+      <div class="bw">
+        <div class="bw-bar"><i></i><i></i><i></i><div class="bw-url">🔒 precise-got-digital-ai.pages.dev</div><span class="bw-tag">หน้าจอจำลอง · ข้อมูลตัวอย่าง</span></div>
+        <div class="bw-app">
+          <aside class="ma"><div class="ma-h"><span class="ma-lg"></span>Service<b>MS</b></div><nav id="mnav"></nav><div class="ma-u" id="muser"></div></aside>
+          <div class="mc"><div class="mc-top"><span id="mtitle"></span><span class="bell" id="mbell">🔔<i>1</i></span></div><div class="mc-body" id="mbody"></div></div>
+        </div>
+        <div class="mm" id="mmodal"></div>
+        <div class="mtoast" id="mtoast"></div>
+        <div class="pdf" id="mpdf"></div>
+      </div>
+      <div class="dcur"><svg viewBox="0 0 24 24"><path d="M4 2.5 19.5 11l-7 1.8-3.6 6.7z" fill="#fff" stroke="#16233f" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+  <div class="notes">ขอสาธิตการทำงานของระบบ 2 เส้นทางครับ — คลิก <b>เล่นอัตโนมัติ</b> ระบบจะเล่นเส้นทางลงทะเบียน แล้วต่อด้วยแจ้งซ่อมโดยอัตโนมัติ (หรือกด Enter ทีละขั้น · เลือกแท็บเพื่อดูเฉพาะเส้นทาง)<br>
+  <b>① ลงทะเบียนรับประกัน</b><br>
+  — ลูกค้าลงทะเบียนผ่าน LINE ตอบคำถาม 8 ข้อ พร้อมแนบเอกสาร Warranty<br>
+  — <b>Section</b> ตรวจข้อมูลเบื้องต้น แล้วส่งเข้า Job Under Review<br>
+  — <b>Manager</b> อนุมัติได้ทันทีจากการ์ดใน LINE ยืนยันด้วย PIN — ลูกค้าได้รับเลขงาน (Job No.) ทาง LINE<br>
+  <b>② แจ้งซ่อม</b> — ลูกค้าใช้เลขงานนั้นแจ้งซ่อม<br>
+  — <b>Manager</b> อนุมัติ ระบบออกใบสั่งงาน S.O. · <b>Section</b> มอบหมายทีมช่าง · ปิดงานพร้อม Check-in พิกัด · ออก Service Report เป็น PDF<br>
+  สังเกตโทรศัพท์ตรงกลางครับ ทุกครั้งที่สถานะเปลี่ยน ลูกค้าได้รับข้อความแจ้งความคืบหน้าทาง LINE ทันที โดยไม่ต้องโทรติดตาม<br>
+  <i>(หน้าจอจำลองด้วยข้อมูลตัวอย่าง ใช้ชื่อเมนู ปุ่ม และข้อความบอทตรงตามระบบจริง)</i></div>
+</section>
+
+<!-- ═══════════════════ JUDGE TRIAL KIT ═══════════════════ -->
+<section class="slide app kit" data-nav="kit" data-title="คู่มือทดลองใช้งาน" data-crumb="ทดลองใช้งาน" data-time="0:20">
+  <div class="body">
+    <div class="hd">
+      <div><div class="kick">Judge Trial Kit</div><div class="lead">คู่มือทดลองใช้งาน <em>สำหรับคณะกรรมการ</em></div></div>
+      <div class="chip" style="flex:0 0 auto"><i class="ico" data-i="clock"></i>ใช้เวลาประมาณ 15 – 20 นาที · 2 เส้นทาง</div>
+    </div>
+    <div class="grid g3">
+      <div class="card bar" style="--c:var(--line)"><div class="kit-q"><img src="assets/qr-line.png" alt="QR LINE OA"><div><h4>ฝั่งลูกค้า · LINE</h4><p style="margin-top:6px">สแกนเพื่อ<b>เพิ่มเพื่อน LINE OA</b><br>ใช้แชทแบบ 1:1 เท่านั้น</p></div></div></div>
+      <div class="card bar" style="--c:var(--blue)"><div class="kit-q"><img src="assets/qr-web.png" alt="QR Web App"><div><h4>ฝั่งเจ้าหน้าที่ · Web</h4><p style="margin-top:6px;font-family:var(--fm);font-size:16px;color:var(--blue)">precise-got-digital-ai<br>.pages.dev</p><p style="font-size:17px">เข้าสู่ระบบด้วยชื่อผู้ใช้ + รหัสผ่าน</p></div></div></div>
+      <div class="card bar col" style="--c:var(--orange)"><h4>บัญชีทดลอง (รับจากทีมงาน)</h4>
+        <div class="kit-l">Manager<span></span></div><div class="kit-l">Section<span></span></div>
+        <p class="foot" style="margin-top:12px">รหัสผ่านทีมงานส่งมอบแยกต่างหาก · Manager ที่ไม่ได้ผูก LINE อนุมัติได้ในเมนู Job Under Review</p></div>
+    </div>
+    <div class="row" style="flex:1;min-height:0">
+      <div class="card col bar" style="flex:1;--c:var(--purple)"><h4>① ลงทะเบียนรับประกัน</h4>
+        <ul class="kfl">
+          <li style="--c:var(--line)"><span class="n">1</span><span class="r">ลูกค้า · LINE</span><span>พิมพ์ "ลงทะเบียน" ตอบคำถาม 8 ข้อ แนบเอกสาร Warranty → "เสร็จ"</span></li>
+          <li style="--c:var(--orange)"><span class="n">2</span><span class="r">Section</span><span>Customer Requests → 🛡️ Customer Register → ✓ ตรวจ &amp; ส่งเข้าพิจารณา → 📥 ส่งเข้า Job Under Review</span></li>
+          <li style="--c:var(--blue)"><span class="n">3</span><span class="r">Manager · LINE</span><span>การ์ด "📋 งานรออนุมัติ" → ✅ อนุมัติ → ยืนยัน PIN → <b>ลูกค้าได้รับ Job No.</b></span></li>
+        </ul></div>
+      <div class="card col bar" style="flex:1.3;--c:var(--green)"><h4>② แจ้งซ่อม <small style="font-size:17px;color:var(--t2);font-weight:600">ใช้ Job No. จากเส้นทาง ①</small></h4>
+        <ul class="kfl">
+          <li style="--c:var(--line)"><span class="n">1</span><span class="r">ลูกค้า · LINE</span><span>พิมพ์ "แจ้งซ่อม" ใส่ Job No. ตอบคำถาม แนบรูป → "เสร็จ"</span></li>
+          <li style="--c:var(--blue)"><span class="n">2</span><span class="r">Manager</span><span>Customer Requests → 🛠️ Repair Request → ✓ อนุมัติ → ระบบออก S.O.</span></li>
+          <li style="--c:var(--orange)"><span class="n">3</span><span class="r">Section</span><span>Team &amp; Scheduling → 🔧 Assign Repair → เลือกทีมช่าง</span></li>
+          <li style="--c:var(--purple)"><span class="n">4</span><span class="r">Section</span><span>Repair Requests → ✔ Done → Check-in พิกัดหน้างาน</span></li>
+          <li style="--c:var(--green)"><span class="n">5</span><span class="r">Section / Manager</span><span>Service Reports → + New S.R. → ภาพ + ลายเซ็น → 📄 PDF</span></li>
+        </ul>
+        <p class="foot" style="margin-top:auto">พิมพ์ "ยกเลิก" เพื่อเริ่มใหม่ · อนุมัติแจ้งซ่อมได้เฉพาะ Manager · ใช้ข้อมูลทดสอบเท่านั้น</p></div>
+    </div>
+  </div>
+  <div class="notes">สำหรับคณะกรรมการที่ต้องการทดลองใช้งานจริง ทีมได้เตรียมชุดทดลองไว้ในหน้านี้ครับ<br>
+  — สแกน QR เพื่อเพิ่มเพื่อน LINE OA ในบทบาทลูกค้า และเปิด Web Application ในบทบาทเจ้าหน้าที่<br>
+  — ทีมงานจะมอบบัญชี Manager และ Section ให้<br>
+  — เริ่มจากเส้นทาง ① ลงทะเบียน เพื่อรับเลขงาน แล้วใช้เลขงานนั้นทดลองเส้นทาง ② แจ้งซ่อมครับ</div>
+</section>
+
+<!-- ═══════════════════ 11 CLOSING ═══════════════════ -->
+<section class="slide dark" data-title="สรุป" data-time="0:20">
+  <i class="orb a"></i><i class="orb b"></i><i class="orb c"></i>
+  <div style="position:absolute;left:120px;right:120px;top:96px;bottom:96px;display:flex;flex-direction:column;gap:36px">
+    <div class="row" style="align-items:center;justify-content:space-between">
+      <div>
+        <div class="mono">SUMMARY · TEAM CYBERX</div>
+        <div style="font-family:var(--fd);font-size:60px;font-weight:700;line-height:1.15;margin-top:14px;white-space:nowrap">แจ้งได้ทุกเรื่อง <span style="color:#5aa2ff">ติดตามได้ทุกขั้น</span> <span style="color:#ffab3d">ตรวจสอบได้ทุกงาน</span></div>
+        <div style="font-size:26px;color:#c5d4ef;margin-top:12px">เชื่อมลูกค้า ทีมงาน และผู้บริหาร ไว้บน Workflow เดียวแบบ Real-time</div>
+      </div>
+      <div style="width:140px;height:98px;border-radius:22px;background:#fff url(assets/logo.jpg) center/80% no-repeat;box-shadow:0 12px 30px rgba(0,0,0,.35);flex:0 0 auto"></div>
+    </div>
+    <div class="grid g3" style="gap:28px">
+      <div class="gl dcard"><div class="dn">01 · ลูกค้า</div><div class="tt">ช่องทางที่เป็นทางการ</div><div class="dd">แจ้งเรื่องและแจ้งซ่อมผ่าน LINE พร้อมเลขงานอ้างอิง</div></div>
+      <div class="gl dcard"><div class="dn">02 · ทีมงาน</div><div class="tt">ทุกงานมีผู้รับผิดชอบ</div><div class="dd">มอบหมาย อนุมัติ และจัดทีมแบบ Real-time ไม่ชนกัน</div></div>
+      <div class="gl dcard"><div class="dn">03 · ผู้บริหาร</div><div class="tt">ข้อมูลศูนย์กลาง</div><div class="dd">Dashboard และ Activity Log ตรวจสอบได้ทุกขั้นตอน</div></div>
+    </div>
+    <div class="row" style="flex:1;align-items:stretch;gap:28px">
+      <div class="gl" style="flex:1;padding:28px 34px;display:flex;align-items:center;gap:32px">
+        <img src="assets/qr-web.png" alt="" style="width:210px;height:210px;border-radius:16px;background:#fff;padding:12px;flex:0 0 auto">
+        <div><div class="mono" style="color:#ffab3d;font-size:14px">WEB APPLICATION</div><div style="font-family:var(--fd);font-size:30px;font-weight:700;margin-top:8px">เข้าสู่ระบบ ServiceMS</div><div class="mono" style="margin-top:10px;font-size:15px;letter-spacing:.5px">precise-got-digital-ai.pages.dev</div></div>
+      </div>
+      <div class="gl" style="flex:1;padding:28px 34px;display:flex;align-items:center;gap:32px">
+        <img src="assets/qr-line.png" alt="" style="width:210px;height:210px;border-radius:16px;background:#fff;padding:12px;flex:0 0 auto">
+        <div><div class="mono" style="color:#34d399;font-size:14px">LINE OFFICIAL ACCOUNT</div><div style="font-family:var(--fd);font-size:30px;font-weight:700;margin-top:8px">เพิ่มเพื่อน Service Bot</div><div class="mono" style="margin-top:10px;font-size:15px;letter-spacing:.5px">แจ้งซ่อม · ลงทะเบียนรับประกัน</div></div>
+      </div>
+      <div class="gl" style="width:320px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <div style="font-family:var(--fd);font-size:44px;font-weight:700;white-space:nowrap">ขอบคุณครับ</div>
+        <div class="mono" style="margin-top:12px;font-size:18px">Q &amp; A</div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">หัวใจของ ServiceMS คือ <b>"แจ้งได้ทุกเรื่อง ติดตามได้ทุกขั้น ตรวจสอบได้ทุกงาน"</b> — เชื่อมลูกค้า ทีมงาน และผู้บริหาร ไว้บน Workflow เดียว<br>
+  ลูกค้ามีช่องทางที่เป็นทางการ ทีมงานรู้ว่าใครรับผิดชอบงานใด และผู้บริหารเห็นข้อมูลจากศูนย์กลางแบบ Real-time ท่านสามารถสแกน QR Code และทดลองใช้งานได้ทันที<br>
+  ขอบพระคุณคณะกรรมการและผู้เข้าร่วมทุกท่าน ทีม CyberX ยินดีรับคำถามครับ</div>
+</section>
+
+<!-- ═══════════════════ A1 APPENDIX — LIMITATIONS ═══════════════════ -->
+<section class="slide app" data-nav="limits" data-title="ข้อจำกัดและแนวทางจัดการ" data-crumb="ภาคผนวก · สำหรับช่วงถาม-ตอบ" data-appendix="1">
+  <div class="body">
+    <div>
+      <div class="kick" style="color:var(--t2)">Appendix A</div>
+      <div class="lead">ข้อจำกัดปัจจุบัน <em>และแนวทางจัดการ</em></div>
+    </div>
+    <div class="card col mid" style="flex:1;padding:30px 44px">
+      <table class="tbl" style="font-size:22px">
+        <tr><th style="width:30%">ข้อจำกัด</th><th style="width:16%">ระดับผลกระทบ</th><th>แนวทางจัดการ</th></tr>
+        <tr><td><b>อยู่ระหว่างการใช้งานภายในหน่วยงาน</b></td><td><span class="sts plan">ปานกลาง</span></td><td>นำไปใช้งานจริงในระดับหน่วยงาน และปรับปรุงจุดที่ยังมีข้อผิดพลาดใน Phase 1 (2027)</td></tr>
+        <tr><td><b>ยังไม่มีชุดตัวชี้วัดผลลัพธ์</b></td><td><span class="sts plan">ปานกลาง</span></td><td>ระบบบันทึก Timestamp ทุกขั้นตอนไว้แล้ว พร้อมสรุปตัวชี้วัดเมื่อใช้งานเต็มรูปแบบ</td></tr>
+        <tr><td><b>โควตาข้อความ LINE OA</b></td><td><span class="sts plan">ปานกลาง</span></td><td>ส่งเฉพาะข้อความที่ต้องตัดสินใจ และแจ้งเตือนอัตโนมัติเมื่อใช้โควตาถึง 80% และ 95%</td></tr>
+        <tr><td><b>การพึ่งพาผู้พัฒนาหลัก</b></td><td><span class="sts plan">ปานกลาง</span></td><td>เอกสารส่งมอบงาน 29 หัวข้อ คู่มือผู้ใช้ 5 ฉบับ และ Runbook สำหรับการ Deploy / Rollback</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="notes">ใช้ตอบคำถามเรื่องความเสี่ยงและข้อจำกัด — ตอบตรงประเด็น ยอมรับข้อจำกัด แล้วตามด้วยแนวทางจัดการที่ทำแล้วหรืออยู่ในแผน</div>
+</section>
+
+
+</div></div>
+<div id="notes"><h5><span id="nidx"></span><span id="ntime"></span></h5><div id="ntext"></div></div>
+<div id="hint">← → เปลี่ยนสไลด์ · N บทพูด · T นาฬิกา · F เต็มจอ</div>
+
+<script>
+const NAV = [
+  { t: 'บทนำ', items: [['challenge', 'alert', 'ปัญหาการบริหารงาน'], ['solution', 'layers', 'Workflow ของระบบ']] },
+  { t: 'ระบบ', items: [['aibuild', 'bulb', 'การนำ AI มาช่วยสร้างระบบ'], ['trust', 'shield', 'เสถียรและตรวจสอบได้']] },
+  { t: 'การพัฒนาอย่างต่อเนื่อง', items: [['improve', 'activity', 'จาก Workflow สู่ Web App'], ['ai', 'sparkles', 'AI ที่ใช้สร้างและพัฒนา']] },
+  { t: 'ก้าวต่อไป', items: [['scale', 'building', 'แผนขยายผล 2027–2028']] },
+  { t: 'ทดลองใช้งาน', items: [['trial', 'play', 'Demo การทำงาน'], ['kit', 'clipboard', 'คู่มือทดลองใช้งาน']] },
+  { t: 'ภาคผนวก', ap: true, items: [['limits', 'alert', 'ข้อจำกัดและแนวทาง']] }
+];
+
+/* ไอคอนเส้น (stroke) — ใช้แทน emoji เพื่อความเป็นทางการ */
+const ICONS = {
+  clipboard: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>',
+  inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+  check: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/>',
+  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  history: '<path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/>',
+  trend: '<path d="m23 6-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  sparkles: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/>',
+  usercheck: '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="m17 11 2 2 4-4"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  message: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  package: '<path d="M16.5 9.4 7.5 4.21M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/>',
+  bulb: '<path d="M9 18h6M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>',
+  alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+  coins: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/>',
+  activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  play: '<path d="M7 4.5v15l12.5-7.5z"/>',
+  pause: '<path d="M8 4v16M16 4v16"/>',
+  chev: '<path d="m9 6 6 6-6 6"/>',
+  reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'
+};
+const ico = (n) => '<span class="ico"><svg viewBox="0 0 24 24">' + (ICONS[n] || '') + '</svg></span>';
+
+const slides = [...document.querySelectorAll('.slide')];
+const N = slides.length;
+const MAIN = slides.filter(s => !s.dataset.appendix).length;
+let cur = 0;
+
+/* สร้างเมนูซ้าย + แถบบนแบบหน้าแอป */
+slides.forEach((s, idx) => {
+  if (!s.classList.contains('app')) return;
+  const key = s.dataset.nav;
+  const nav = NAV.map(g => '<div class="ns-t">' + g.t + '</div>' +
+    g.items.map(it => '<div class="ni' + (it[0] === key ? ' on' : '') + (g.ap ? ' ap' : '') + '" data-go="' + it[0] + '"><span class="cd">' + ico(it[1]) + '</span>' + it[2] + '</div>').join('')).join('');
+  const counter = s.dataset.appendix ? 'ภาคผนวก' : String(idx + 1).padStart(2, '0') + ' / ' + MAIN;
+  s.insertAdjacentHTML('afterbegin',
+    '<div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>' +
+    '<aside class="side"><div class="side-h"><div class="brand"><div class="lg"></div><div class="nm">Service<span>MS</span></div></div>' +
+    '<span class="pill">FINAL PRESENTATION</span></div><nav class="side-n">' + nav + '</nav>' +
+    '<div class="side-f"><div class="uinfo"><div class="uav">CX</div><div><div class="uname">Team CyberX</div><div class="urole">Service and Support</div></div></div>' +
+    '<div class="clock"><span>เวลานำเสนอ</span><b class="clk">7:00</b></div></div></aside>' +
+    '<header class="top"><div><div class="crumb">' + s.dataset.crumb + '</div><h2>' + s.dataset.title + '</h2></div>' +
+    '<span class="cnt">' + counter + '</span></header>');
+});
+document.querySelectorAll('i.ico[data-i]').forEach(el => { el.outerHTML = ico(el.dataset.i); });
+
+/* เวลาสะสมตามแผน (แสดงในบทพูด) */
+const toSec = (t) => { if (!t) return 0; const [m, s] = t.split(':').map(Number); return m * 60 + s; };
+const fmt = (x) => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
+let acc = 0; const plan = slides.map(s => { acc += toSec(s.dataset.time); return acc; });
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('stage').style.transform = 'scale(' + s + ')';
+}
+function go(i) {
+  i = Math.max(0, Math.min(N - 1, i));
+  slides[cur].classList.remove('active');
+  cur = i;
+  slides[cur].classList.add('active');
+  history.replaceState(null, '', '#' + (cur + 1));
+  const s = slides[cur];
+  document.getElementById('nidx').textContent = (s.dataset.appendix ? 'ภาคผนวก' : String(cur + 1).padStart(2, '0') + ' / ' + MAIN) + ' · ' + (s.dataset.title || '');
+  document.getElementById('ntime').textContent = s.dataset.time ? 'เป้าหมาย ' + s.dataset.time + ' · สะสม ' + fmt(plan[cur]) : '';
+  const n = s.querySelector('.notes');
+  document.getElementById('ntext').innerHTML = n ? n.innerHTML : '';
+  if (cur > 0 && !timer.started && !s.dataset.appendix) timer.start();
+  if (window.demoOnSlide) window.demoOnSlide(s);
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-go]');
+  if (!t) return;
+  const idx = slides.findIndex(s => s.dataset.nav === t.dataset.go);
+  if (idx >= 0) go(idx);
+});
+
+/* นาฬิกานับถอยหลัง 7 นาที */
+const timer = {
+  left: 420, started: false, run: false, h: null,
+  start() { this.started = true; this.run = true; clearInterval(this.h); this.h = setInterval(() => { if (this.run) { this.left--; this.paint(); } }, 1000); },
+  toggle() { if (!this.started) this.start(); else this.run = !this.run; },
+  paint() {
+    const a = Math.abs(this.left), txt = (this.left < 0 ? '-' : '') + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0');
+    document.querySelectorAll('.clk').forEach(el => { el.textContent = txt; el.parentElement.className = 'clock' + (this.left < 0 ? ' over' : this.left <= 60 ? ' warn' : ''); });
+  }
+};
+
+let lock = 0, wacc = 0;
+addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const now = Date.now(); if (now < lock) return;
+  wacc += e.deltaY; if (Math.abs(wacc) < 40) return;
+  go(cur + (wacc > 0 ? 1 : -1)); wacc = 0; lock = now + 600;
+}, { passive: false });
+addEventListener('keydown', (e) => {
+  const k = e.key;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); go(cur + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); go(cur - 1); }
+  else if (k === 'Enter' && slides[cur].dataset.nav === 'trial' && window.demoNext) { e.preventDefault(); window.demoNext(); }
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(MAIN - 1);
+  else if (k === 'n' || k === 'N') document.getElementById('notes').classList.toggle('on');
+  else if (k === 't' || k === 'T') timer.toggle();
+  else if (k === 'f' || k === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+});
+
+/* ═════════ LIVE DEMO — 2 เส้นทาง: ① ลงทะเบียนรับประกัน ② แจ้งซ่อม (หน้าจอจำลอง · ข้อมูลตัวอย่างทั้งหมด)
+   ข้อความบอท ชื่อเมนู ปุ่ม และสถานะ อ้างอิงจากระบบจริง (deploy-new-org: index.ts BOT_PROMPTS / public/index.html) ═════════ */
+(function () {
+  const root = document.getElementById('demo');
+  if (!root) return;
+  const slideEl = root.closest('.slide');
+  const q = (s) => root.querySelector(s);
+  const stage = document.getElementById('stage');
+  const cursor = q('.dcur'), chat = q('#pchat'), qr = q('#pqr'), pin = q('#pinput'), phone = q('.phone'), pwho = q('#pwho');
+  const mnav = q('#mnav'), muser = q('#muser'), mtitle = q('#mtitle'), mbody = q('#mbody'), bell = q('#mbell');
+  const modal = q('#mmodal'), toastEl = q('#mtoast'), pdf = q('#mpdf'), dg = q('#dg');
+  const playBtn = slideEl.querySelector('[data-demo="play"]');
+  const JOB = 'CST-DEMO-001', PRJ = 'อาคารสำนักงานตัวอย่าง', CUS = 'บริษัทตัวอย่าง จำกัด';
+
+  /* ── ขั้นตอนของแต่ละเส้นทาง (คอลัมน์ซ้าย = คู่มือ) ── */
+  const FLOWS = {
+    reg: [
+      { t: 'ลูกค้าลงทะเบียนผ่าน LINE', who: 'ลูกค้า · LINE', c: 'var(--line)', menu: 'ช่องทาง: <b>แชท LINE OA (1:1)</b>',
+        acts: ['กดเมนู "ลงทะเบียน"', 'ตอบคำถาม: ประเภทงาน · โครงการ · สัญญา · บริษัท · ผู้ติดต่อ · สถานที่ · ระยะประกัน', 'แนบเอกสาร Warranty แล้วพิมพ์ "เสร็จ"'], st: 'PENDING' },
+      { t: 'หัวหน้างานตรวจข้อมูลเบื้องต้น', who: 'Section', c: 'var(--orange)', menu: 'เมนู: <b>Customer Requests → 🛡️ Customer Register</b>',
+        acts: ['กด ✓ ตรวจ &amp; ส่งเข้าพิจารณา', 'ตรวจ Job No. · Handover Date · Warranty Type', 'กด 📥 ส่งเข้า Job Under Review'], st: 'FORWARDED · SUBMITTED' },
+      { t: 'ผู้บริหารอนุมัติผ่าน LINE', who: 'Manager · LINE + PIN', c: 'var(--blue)', menu: 'ช่องทาง: <b>การ์ด "📋 งานรออนุมัติ" ใน LINE</b>',
+        acts: ['กด ✅ อนุมัติ บนการ์ด', 'ยืนยันด้วย PIN 4–6 หลัก', 'ระบบแจ้งเลขงาน (Job No.) ให้ลูกค้าทาง LINE'], st: 'APPROVED · Job No.' }
+    ],
+    rep: [
+      { t: 'ลูกค้าแจ้งซ่อมผ่าน LINE', who: 'ลูกค้า · LINE', c: 'var(--line)', menu: 'ช่องทาง: <b>แชท LINE OA (1:1)</b>',
+        acts: ['กดเมนู "แจ้งซ่อม"', 'ตอบคำถาม: Job No. · ผู้แจ้ง · เบอร์โทร · อาการ · วันเวลาที่สะดวก', 'แนบรูป แล้วพิมพ์ "เสร็จ"'], st: 'PENDING' },
+      { t: 'ผู้บริหารพิจารณาอนุมัติ', who: 'Manager', c: 'var(--blue)', menu: 'เมนู: <b>Customer Requests → 🛠️ Repair Request</b>',
+        acts: ['กด ✓ อนุมัติ บนการ์ดคำขอ', 'เลือก Reference Handover และ Planned Start / Finish', 'กด ✅ ยืนยันอนุมัติ → ระบบออก S.O.'], st: 'S.O. · PENDING' },
+      { t: 'หัวหน้างานมอบหมายทีมช่าง', who: 'Section', c: 'var(--orange)', menu: 'เมนู: <b>Team &amp; Scheduling</b>',
+        acts: ['กด 🔧 Assign Repair', 'เลือก Service Order และ Team Members', 'กด Assign'], st: 'IN_PROGRESS' },
+      { t: 'ปิดงาน ณ หน้างาน', who: 'Service · บันทึกโดย Section', c: 'var(--purple)', menu: 'เมนู: <b>Repair Requests</b>',
+        acts: ['กด ✔ Done', 'Check-in พิกัด GPS หน้างาน', 'กด ✅ ยืนยัน Check-in'], st: 'DONE' },
+      { t: 'ออกรายงานส่งงาน', who: 'Report · Section / Manager', c: 'var(--green)', menu: 'เมนู: <b>Service Reports</b>',
+        acts: ['กด + New S.R. แล้วเลือก Reference S.O.', 'บันทึกรายละเอียดการซ่อม และภาพ Before / After', 'ลงลายเซ็น → Create S.R. → 📄 PDF'], st: 'S.R. · PDF' }
+    ]
+  };
+  let flow = 'reg', gsEls = [];
+  function renderGuide() {
+    dg.innerHTML = '<div class="dtabs"><span class="dt' + (flow === 'reg' ? ' on' : '') + '" data-flow="reg">① ลงทะเบียน</span><span class="dt' + (flow === 'rep' ? ' on' : '') + '" data-flow="rep">② แจ้งซ่อม</span></div>' +
+      FLOWS[flow].map((s, i) => '<div class="gs" data-s="' + i + '" style="--c:' + s.c + '"><div class="gs-h"><span class="gs-n">' + (i + 1) + '</span><div><div class="gs-t">' + s.t + '</div><div class="gs-r">' + s.who + '</div></div><span class="gs-ok">✓</span></div>' +
+        '<div class="gs-b"><div class="gs-m">' + s.menu + '</div><ol>' + s.acts.map(a => '<li>' + a + '</li>').join('') + '</ol><div class="gs-st">สถานะ <b>' + s.st + '</b></div></div></div>').join('') +
+      '<div class="dg-ft">' + (flow === 'reg' ? 'ลงทะเบียนเสร็จ ลูกค้าได้ <b>Job No.</b> เพื่อใช้แจ้งซ่อมในเส้นทาง ②' : 'แจ้งซ่อมด้วย Job No. ที่ได้จากเส้นทาง ①') + '<br>คลิกขั้นตอนเพื่อดูเฉพาะขั้น · กด <b>Enter</b> = ขั้นถัดไป</div>';
+    gsEls = [...dg.querySelectorAll('.gs')];
+  }
+
+  /* ── state & timing ── */
+  let T = 0, step = -1, lastDone = -1, chain = false;
+  const STOP = new Error('demo-stop');
+  const wait = (ms) => { const k = T; return new Promise((ok, no) => setTimeout(() => (k === T ? ok() : no(STOP)), ms)); };
+  const S = {};
+
+  /* ── LINE chat scripts (ข้อความตามบอทจริง) ── */
+  const HELLO = ['b', 'สวัสดีค่ะ 🙏 เลือกบริการโดยพิมพ์ข้อความ<br>1️⃣ <b>"ลงทะเบียน"</b> — ลงทะเบียนรับประกันสินค้า<br>2️⃣ <b>"แจ้งซ่อม"</b> — แจ้งปัญหา/ขอรับบริการซ่อม'];
+  const REG = [
+    ['u', 'ลงทะเบียน'],
+    ['b', '📝 <b>เริ่มลงทะเบียนรับประกัน (1/8)</b><br>งานที่ลงทะเบียนเป็น "ประเภทใด" คะ?<br>1️⃣ Project · 2️⃣ LBS · 3️⃣ EV Charger'], ['u', '1'],
+    ['b', '(2/8) กรุณาพิมพ์ <b>"ชื่อโครงการ"</b> (Project Name) ค่ะ'], ['u', PRJ],
+    ['b', '(3/8) กรุณาพิมพ์ <b>"เลขสัญญา"</b> (Contract No.)<br><small>หากไม่ทราบ พิมพ์ "ไม่มี" ค่ะ</small>'], ['u', 'ไม่มี'],
+    ['b', '(4/8) กรุณาพิมพ์ <b>"ชื่อลูกค้า / บริษัท"</b> ค่ะ'], ['u', CUS],
+    ['b', '(5/8) กรุณาพิมพ์ <b>"ชื่อผู้ติดต่อ พร้อมเบอร์โทร"</b>'], ['u', 'ผู้ทดลอง 080-000-0000'],
+    ['b', '(6/8) 📍 <b>"สถานที่ตั้งโครงการ"</b> — พิมพ์ที่อยู่ หรือแชร์ตำแหน่งก็ได้ค่ะ'], ['l', ''],
+    ['b', '(7/8) กรุณาพิมพ์ <b>"ระยะเวลารับประกัน"</b><br><small>รูปแบบ ปี-เดือน-วัน เช่น 2026-01-01 ถึง 2027-01-01</small>'], ['u', '2026-12-01 ถึง 2027-12-01'],
+    ['b', '(8/8) 📎 กรุณาส่ง <b>"ไฟล์เอกสาร Warranty Period"</b><br><small>เมื่อส่งครบแล้ว พิมพ์ "เสร็จ"</small>'], ['f', ''], ['u', 'เสร็จ'],
+    ['b', '✅ <b>ส่งข้อมูลลงทะเบียนรับประกันเรียบร้อยแล้วค่ะ</b><br>ประเภทงาน: Project<br>โครงการ: ' + PRJ + '<br>เลขสัญญา: ไม่มี<br>Warranty: 2026-12-01 ถึง 2027-12-01<br>ไฟล์แนบ: 1 ไฟล์']
+  ];
+  const REG_PUSH = [null,
+    ['b', '📋 <b>ข้อมูลลงทะเบียนรับประกันของท่านผ่านการตรวจสอบเบื้องต้นแล้วค่ะ</b><br>ประเภทงาน: Project<br>โครงการ: ' + PRJ + '<br>ขณะนี้อยู่ระหว่างรออนุมัติ จะแจ้งเลขงาน (Job No.) ให้ทราบทันทีที่อนุมัติค่ะ 🙏'],
+    ['b', '🎉 <b>การลงทะเบียนรับประกันของท่านได้รับการอนุมัติแล้วค่ะ</b><br>เลขงาน (Job No.): <b>' + JOB + '</b><br>โครงการ: ' + PRJ + '<br>กรุณาใช้เลขงานนี้อ้างอิงเมื่อแจ้งซ่อม (พิมพ์ "แจ้งซ่อม")']];
+  const REP = [
+    ['u', 'แจ้งซ่อม'],
+    ['b', '🔧 <b>เริ่มแจ้งซ่อม (1/6)</b><br>กรุณาพิมพ์ "เลขงาน (Job No.)" หรือ "ชื่อโครงการ" ที่ต้องการแจ้งซ่อมค่ะ'], ['u', JOB],
+    ['b', '(2/6) กรุณาพิมพ์ <b>"ชื่อผู้แจ้ง / บริษัท"</b> ค่ะ'], ['u', 'ผู้ทดลอง · ' + CUS],
+    ['b', '(3/6) กรุณาพิมพ์ <b>"เบอร์โทรติดต่อ"</b> ค่ะ'], ['u', '0800000000'],
+    ['b', '(4/6) กรุณาพิมพ์ <b>"อาการ / รายละเอียดปัญหา และจุดที่เสีย"</b> ค่ะ'], ['u', 'ตู้ควบคุมไฟฟ้าไม่จ่ายไฟ ชั้น 2'],
+    ['b', '(5/6) 🗓️ <b>"วัน-เวลาที่สะดวกให้เจ้าหน้าที่เข้าตรวจ"</b><br><small>หากยังไม่สะดวกระบุ พิมพ์ "ข้าม"</small>'], ['u', '18/12/2026 ช่วงเช้า'],
+    ['b', '(6/6) 📎 กรุณาส่ง <b>"รูปภาพ/ไฟล์"</b> ประกอบการแจ้งซ่อม อย่างน้อย 1 รูป<br><small>เมื่อส่งครบแล้ว พิมพ์ "เสร็จ"</small>'], ['p', ''], ['u', 'เสร็จ'],
+    ['b', '✅ <b>ส่งข้อมูลแจ้งซ่อมเรียบร้อยแล้วค่ะ</b><br>อ้างอิง: ' + JOB + '<br>อาการ: ตู้ควบคุมไฟฟ้าไม่จ่ายไฟ ชั้น 2<br>สะดวกให้เข้าตรวจ: 18/12/2026 ช่วงเช้า<br>ไฟล์แนบ: 1 ไฟล์']
+  ];
+  const REP_PUSH = [null,
+    ['b', '✅ <b>การแจ้งซ่อมของท่านได้รับการอนุมัติแล้วค่ะ</b><br>เลขที่ใบสั่งงาน: <b>SO-DEMO-001</b>'],
+    ['b', '🔧 <b>อัปเดตงานซ่อมของท่านค่ะ</b><br>ทีมช่างผู้รับผิดชอบ: ช่าง A, ช่าง B<br>กำหนดเข้าดำเนินการ: 18/12/2026'],
+    ['b', '✅ <b>งานซ่อมของท่านเสร็จสิ้นเรียบร้อยแล้วค่ะ</b><br>เลขที่ใบสั่งงาน: SO-DEMO-001']];
+  const MEDIA = { p: '<span>📷</span>IMG_0412.jpg', l: '<span>📍</span>แชร์ตำแหน่ง · ' + PRJ, f: '<span>📄</span>Warranty_Period.pdf' };
+
+  const scrollChat = (instant) => chat.scrollTo({ top: chat.scrollHeight, behavior: instant ? 'auto' : 'smooth' });
+  function bub(m, instant) {
+    const d = document.createElement('div');
+    d.className = 'bb ' + m[0] + (instant ? ' in' : '');
+    d.innerHTML = MEDIA[m[0]] || m[1];
+    chat.appendChild(d);
+    if (!instant) setTimeout(() => d.classList.add('in'), 20);
+    scrollChat(instant);
+    return d;
+  }
+  const setQR = (on) => { qr.innerHTML = on ? '<span class="qrc" id="qReg">ลงทะเบียน</span><span class="qrc" id="qRep">แจ้งซ่อม</span>' : ''; };
+  function phoneTo(i) {
+    chat.innerHTML = ''; pin.textContent = ''; pin.classList.remove('has'); setOwner('cust');
+    if (flow === 'reg') {
+      bub(HELLO, true);
+      if (i >= 1) REG.forEach(m => bub(m, true));
+      if (i >= 2) bub(REG_PUSH[1], true);
+    } else {
+      bub(REG_PUSH[2], true); bub(HELLO, true);
+      if (i >= 1) REP.forEach(m => bub(m, true));
+      for (let k = 1; k <= Math.min(i - 1, 3); k++) bub(REP_PUSH[k], true);
+    }
+    setQR(i < 1);
+  }
+  let custHTML = '';
+  function setOwner(o) {
+    const mgr = o === 'mgr';
+    pwho.textContent = mgr ? '📱 มือถือของ Manager' : '📱 มือถือของลูกค้า';
+    pwho.classList.toggle('mgr', mgr);
+  }
+
+  /* ── mock web app ── */
+  const MNAV = [['Insight', [['dash', '📊', 'Dashboard'], ['map', '🗺️', 'Map Tracking']]],
+    ['2 · Approval Queue', [['jur', '📥', 'Job Under Review'], ['cr', '📨', 'Customer Requests']]],
+    ['4 · Handover & Warranty', [['ho', '📋', 'Handover Registry'], ['so', '🔧', 'Repair Requests'], ['sr', '📝', 'Service Reports']]],
+    ['Administration', [['team', '👥', 'Team & Scheduling']]]];
+  const TITLES = { dash: 'Dashboard', jur: 'Job Under Review', cr: 'Customer Requests', so: 'Repair Requests', sr: 'Service Reports', team: 'Team & Scheduling' };
+  const openSO = () => (S.so && S.so !== 'DONE' ? 1 : 0);
+  const custPend = () => (S.rq === 1 ? 1 : 0) + (S.req === 1 ? 1 : 0);
+  const badge = (id) => (id === 'cr' ? custPend() : id === 'jur' ? (S.ho === 'SUBMITTED' ? 1 : 0) : id === 'so' ? openSO() : 0);
+  const chipS = (s) => '<span class="cs s-' + s + '">' + s + '</span>';
+  function paintNav() {
+    mnav.innerHTML = MNAV.map(g => '<div class="st">' + g[0] + '</div>' + g[1].map(it => { const b = badge(it[0]);
+      return '<div class="mi' + (it[0] === S.page ? ' on' : '') + '" data-m="' + it[0] + '"><span>' + it[1] + '</span>' + it[2] + (b ? '<span class="bd">' + b + '</span>' : '') + '</div>'; }).join('')).join('');
+    const mgr = S.role === 'manager';
+    muser.innerHTML = '<span class="av" style="background:' + (mgr ? 'var(--blue)' : 'var(--orange)') + '">' + (mgr ? 'M' : 'S') + '</span><div>' + (mgr ? 'Manager' : 'Section') + '<small>บัญชีทดลอง</small></div>';
+    bell.classList.toggle('has', custPend() + badge('jur') > 0);
+  }
+  function activity() {
+    const a = [];
+    if (S.rq) a.push(['LINE', '🛡️ ลูกค้าลงทะเบียนรับประกัน · ' + PRJ]);
+    if (S.rq >= 2) a.push(['SEC', '📥 ตรวจ &amp; ส่งเข้า Job Under Review · ' + JOB]);
+    if (S.rq >= 3) a.push(['MGR', '✅ อนุมัติผ่าน LINE + PIN · แจ้ง Job No. ลูกค้า']);
+    if (S.req) a.push(['LINE', '🛠️ ลูกค้าแจ้งซ่อม · ' + JOB]);
+    if (S.req === 2) a.push(['MGR', '✅ อนุมัติแจ้งซ่อม · ออก SO-DEMO-001']);
+    if (S.team) a.push(['SEC', '🔧 มอบหมายทีมช่าง · ช่าง A, ช่าง B']);
+    if (S.so === 'DONE') a.push(['GPS', '📍 Check-in หน้างาน · งานเสร็จสิ้น']);
+    if (S.sr) a.push(['S.R.', '📝 ออก Service Report · SR-DEMO-001']);
+    return a.length ? a.reverse().slice(0, 6).map(x => '<div><span>' + x[0] + '</span>' + x[1] + '</div>').join('') : '<div class="none" style="background:none">ยังไม่มีกิจกรรมใหม่</div>';
+  }
+  const tile = (l, n, c) => '<div class="mk tile" style="--c:' + c + '"><div class="mk-sub">' + l + '</div><div class="n">' + n + '</div></div>';
+  const head = (t, sub, btn) => '<div class="mk"><div class="rb"><div><div class="mk-h">' + t + '</div><div class="mk-sub">' + sub + '</div></div>' + (btn || '') + '</div></div>';
+  const jn = (s) => '<b style="font-family:var(--fm);color:var(--navy)">' + s + '</b>';
+  const regCard = () => '<div class="mk" id="rgc"><div class="rb"><div>' + jn(PRJ) + ' · Project</div>' + chipS(S.rq === 1 ? 'PENDING' : S.rq === 2 ? 'FORWARDED' : 'APPROVED') + '</div>' +
+    '<div class="rq-g"><div class="rq-ph" style="background:linear-gradient(135deg,#eef2f8,#dfe6f1);color:var(--navy)">📄</div><div class="rq-d"><div><span>ลูกค้า</span>' + CUS + '</div><div><span>ผู้ติดต่อ</span>ผู้ทดลอง 080-000-0000</div><div><span>Warranty</span>2026-12-01 → 2027-12-01</div></div></div>' +
+    (S.rq === 1 ? '<div class="rq-a"><span class="mb r">✕ ปฏิเสธ</span><span class="mb g" id="bScr">✓ ตรวจ &amp; ส่งเข้าพิจารณา</span></div>'
+      : '<div class="rq-ok">📥 ส่งเข้า Job Under Review แล้ว — Job No: <b>' + JOB + '</b></div>') + '</div>';
+  const repCard = () => '<div class="mk" id="rq"><div class="rb"><div>' + jn(JOB) + ' · ' + CUS + '</div>' + chipS(S.req === 1 ? 'PENDING' : 'APPROVED') + '</div>' +
+    '<div class="rq-g"><div class="rq-ph">📷</div><div class="rq-d"><div><span>ผู้แจ้ง</span>ผู้ทดลอง · 0800000000</div><div><span>อาการ</span>ตู้ควบคุมไฟฟ้าไม่จ่ายไฟ ชั้น 2</div><div><span>สะดวกเข้าตรวจ</span>18/12/2026 ช่วงเช้า</div></div></div>' +
+    (S.req === 1 ? '<div class="rq-a"><span class="mb r">✕ ปฏิเสธ</span><span class="mb g" id="bApv">✓ อนุมัติ</span></div>' : '<div class="rq-ok">✅ อนุมัติแล้ว · สร้างใบสั่งงาน <b>SO-DEMO-001</b> (PENDING)</div>') + '</div>';
+  const PAGES = {
+    dash: () => '<div class="tiles">' + tile('คำขอลูกค้ารอพิจารณา', custPend(), 'var(--orange)') + tile('Job Under Review', S.ho === 'SUBMITTED' ? 1 : 0, 'var(--purple)') + tile('Repair Requests ที่เปิดอยู่', openSO(), 'var(--blue)') + '</div>' +
+      '<div class="mk"><div class="mk-h">Activity Log ล่าสุด</div><div class="actl">' + activity() + '</div></div>',
+    cr: () => {
+      const reg = flow === 'reg';
+      return '<div class="tabs"><span class="tab' + (reg ? ' on' : '') + '">🛡️ Customer Register (Warranty)' + (S.rq === 1 ? '<b>1</b>' : '') + '</span><span class="tab' + (reg ? '' : ' on') + '">🛠️ Repair Request' + (S.req === 1 ? '<b>1</b>' : '') + '</span></div>' +
+        (reg ? head('🛡️ Customer Register — ลงทะเบียน Warranty ผ่าน LINE', 'รอพิจารณา ' + (S.rq === 1 ? 1 : 0) + ' รายการ') + (S.rq ? regCard() : '<div class="mk none">ยังไม่มีคำขอที่รอพิจารณา</div>')
+          : head('🛠️ Customer Repair Requests — แจ้งซ่อมผ่าน LINE', 'รอพิจารณา ' + (S.req === 1 ? 1 : 0) + ' รายการ') + (S.req ? repCard() : '<div class="mk none">ยังไม่มีคำขอที่รอพิจารณา</div>'));
+    },
+    jur: () => head('📥 Job Under Review', 'งานที่รออนุมัติขั้นสุดท้าย · กล่อง Project Handover') +
+      (S.ho ? '<div class="mk" id="jurc"><div class="rb"><div>' + jn(JOB) + ' · ' + PRJ + '</div>' + chipS(S.ho) + '</div>' +
+        '<div class="rq-d" style="margin-top:9px"><div><span>ประเภท</span>Project Handover · ลูกค้าลงทะเบียนผ่าน LINE</div><div><span>ลูกค้า</span>' + CUS + '</div><div><span>Warranty</span>2026-12-01 → 2027-12-01 · FULL</div></div>' +
+        (S.ho === 'SUBMITTED' ? '<div class="rq-ok" style="background:#eef4ff;color:#1f5fd0">📲 ส่งการ์ดอนุมัติเข้า LINE ส่วนตัวของ Manager แล้ว</div>' : '<div class="rq-ok">✅ อนุมัติผ่าน LINE + PIN · แจ้ง Job No. ให้ลูกค้าแล้ว</div>') + '</div>'
+        : '<div class="mk none">ไม่มีงานรออนุมัติ</div>'),
+    so: () => head('🔧 Repair Requests (S.O.)', 'ตัวกรองสถานะ: PENDING · IN_PROGRESS · DONE', '<span class="mb">+ New S.O.</span>') +
+      '<div class="mk"><table class="mt"><tr><th>S.O. NO.</th><th>ลูกค้า</th><th>อาการ</th><th>ทีม</th><th>สถานะ</th><th></th></tr>' +
+      (S.so ? '<tr id="sorow"><td><b>SO-DEMO-001</b></td><td>บริษัทตัวอย่าง</td><td>ตู้ควบคุมไม่จ่ายไฟ</td><td>' + (S.team ? 'ช่าง A, B' : '—') + '</td><td>' + chipS(S.so) + '</td><td><div class="acts"><span class="mb">📄</span>' + (S.so === 'IN_PROGRESS' ? '<span class="mb g" id="bDone">✔ Done</span>' : '') + '</div></td></tr>'
+        : '<tr><td colspan="6" class="none">ยังไม่มีใบสั่งงาน</td></tr>') + '</table></div>',
+    team: () => head('👥 Team &amp; Scheduling', 'ทีมช่างและตารางงานซ่อม', '<span class="mb b" id="bAssign">🔧 Assign Repair</span>') +
+      '<div class="tmg">' + ['A', 'B', 'C'].map((n, i) => '<div class="mk tmc"><span class="tav">' + n + '</span><div><b>ช่าง ' + n + '</b><small>' + (S.team && i < 2 ? 'SO-DEMO-001' : 'ว่าง') + '</small></div></div>').join('') + '</div>' +
+      '<div class="mk"><div class="mk-h" style="font-size:13.5px">ตารางงานซ่อม</div>' + (S.team ? '<div class="sch" id="schrow"><b>18/12/2026</b><span style="flex:1">SO-DEMO-001 · ตู้ควบคุมไฟฟ้าไม่จ่ายไฟ</span><span>ช่าง A, ช่าง B</span>' + chipS(S.so) + '</div>' : '<div class="none">ยังไม่มีงานที่มอบหมาย</div>') + '</div>',
+    sr: () => head('📝 Service Reports (S.R.)', 'รายงานส่งงานพร้อมภาพก่อน–หลังและลายเซ็น', '<span class="mb b" id="bNewSR">+ New S.R.</span>') +
+      '<div class="mk"><table class="mt"><tr><th>S.R. NO.</th><th>REFERENCE S.O.</th><th>ลูกค้า</th><th>สถานะ</th><th></th></tr>' +
+      (S.sr ? '<tr id="srrow"><td><b>SR-DEMO-001</b></td><td>SO-DEMO-001</td><td>บริษัทตัวอย่าง</td><td>' + chipS('DONE') + '</td><td><div class="acts"><span class="mb" id="bPDF">📄 PDF</span></div></td></tr>' : '<tr><td colspan="5" class="none">ยังไม่มีรายงาน</td></tr>') + '</table></div>'
+  };
+  function render(flashId) {
+    paintNav(); mtitle.textContent = TITLES[S.page]; mbody.innerHTML = PAGES[S.page]();
+    const el = flashId && mbody.querySelector('#' + flashId); if (el) el.classList.add('flash');
+  }
+
+  /* ── modals ── */
+  const SIG1 = '<svg viewBox="0 0 150 40"><path d="M6 28c10-18 18-20 16-6s8 6 15-7 5 20 18 5 15-12 22-3 12 5 26-6 14 2 20 4"/></svg>';
+  const SIG2 = '<svg viewBox="0 0 150 40"><path d="M8 22c8-12 20-14 22-2s-12 14-6 4 18-16 26-8-2 14 10 6 16-10 24-4 10 8 20-2 16-6 26 0"/></svg>';
+  const fld = (l, id, ph, cls) => '<div><div class="fl">' + l + '</div><div class="fi ' + (cls || '') + '" id="' + id + '" data-ph="' + ph + '"></div></div>';
+  const foot = (ok, c) => '<div class="mm-f"><span class="mb">ยกเลิก</span><span class="mb ' + c + '" id="bOk">' + ok + '</span></div>';
+  const MODALS = {
+    scr: '<div class="mm-h">📥 ตรวจ &amp; ส่งเข้าพิจารณา — Customer Register</div><div class="mm-b"><div class="mm-i">ตรวจข้อมูลลงทะเบียน Warranty ของ ' + CUS + '<br>ประเภทงาน: Project · โครงการ: ' + PRJ + ' · Warranty: 2026-12-01 → 2027-12-01</div>' +
+      fld('Job No.', 'fJob', 'CST- (เว้นว่าง = ออกเลขอัตโนมัติ)') + '<div class="f2">' + fld('Handover Date', 'fHd', 'ปปปป-ดด-วว') + fld('Warranty Type', 'fWt', 'FULL / PARTIAL_EQUIPMENT') + '</div>' +
+      '<div class="mm-i">ยืนยันแล้วรายการจะเข้า <b>Job Under Review — กล่อง Project Handover</b></div></div>' + foot('📥 ส่งเข้า Job Under Review', 'g'),
+    apv: '<div class="mm-h">✅ อนุมัติ Customer Repair Request</div><div class="mm-b"><div class="mm-i">อนุมัติการแจ้งซ่อมของ ' + CUS + ' · อาการ: ตู้ควบคุมไฟฟ้าไม่จ่ายไฟ ชั้น 2</div>' + fld('Reference Handover *', 'fRef', '— เลือกโครงการ —') +
+      '<div class="f2">' + fld('Planned Start', 'fPs', 'ปปปป-ดด-วว') + fld('Planned Finish', 'fPf', 'ปปปป-ดด-วว') + '</div></div>' + foot('✅ ยืนยันอนุมัติ', 'g'),
+    asg: '<div class="mm-h">Assign Repair Team</div><div class="mm-b">' + fld('Service Order', 'fSO', 'เลือก S.O.') +
+      '<div><div class="fl">Team Members</div><div class="f3">' + ['A', 'B', 'C'].map(x => '<div class="cb" id="c' + x + '"><i></i>ช่าง ' + x + '</div>').join('') + '</div></div></div>' + foot('Assign', 'b'),
+    chk: '<div class="mm-h">📍 Check-in Location</div><div class="mm-b"><div class="map" id="map"><span class="pinm">📍</span></div>' +
+      '<div class="gps"><span class="mb" id="bGps">📍 ใช้ตำแหน่ง GPS</span><div class="fi" id="fLat" data-ph="Latitude, Longitude"></div></div></div>' + foot('✅ ยืนยัน Check-in', 'g'),
+    sr: '<div class="mm-h">📋 New Service Report</div><div class="mm-b">' + fld('Reference S.O.', 'fSO', 'เลือก S.O. ที่สถานะ DONE') + fld('🛠️ REPAIR DETAILS / รายละเอียดการซ่อม', 'fDet', 'รายละเอียดการซ่อม', 'ta') +
+      '<div><div class="fl">📷 WORK PHOTOS</div><div class="f2"><div class="pz bf" id="pB">Before</div><div class="pz af" id="pA">After</div></div></div>' +
+      '<div><div class="fl">✍️ ลายเซ็น / Signatures</div><div class="f2"><div class="sig" id="sT">' + SIG1 + '<span>ผู้ปฏิบัติงาน / Technician</span></div><div class="sig" id="sC">' + SIG2 + '<span>ลูกค้า/ผู้รับมอบงาน / Customer</span></div></div></div></div>' + foot('Create S.R.', 'b')
+  };
+  pdf.innerHTML = '<div class="pdf-pg"><div class="pd-h"><span class="ma-lg" style="width:34px;height:34px"></span><div><b>SERVICE REPORT</b><small>SR-DEMO-001 · Reference S.O. SO-DEMO-001</small></div>' + chipS('DONE') + '</div>' +
+    '<div class="pd-g"><div><span>ลูกค้า</span>' + CUS + '</div><div><span>REFERENCE HANDOVER</span>' + JOB + '</div><div><span>อาการ</span>ตู้ควบคุมไฟฟ้าไม่จ่ายไฟ ชั้น 2</div><div><span>CHECK-IN</span>13.7563, 100.5018</div></div>' +
+    '<div><span class="pd-s">รายละเอียดการซ่อม</span>เปลี่ยน Breaker และตรวจสอบระบบไฟฟ้า ใช้งานได้ปกติ</div>' +
+    '<div><span class="pd-s">WORK PHOTOS</span><div class="f2" style="margin-top:4px"><div class="pz bf on">Before</div><div class="pz af on">After</div></div></div>' +
+    '<div><span class="pd-s">SIGNATURES</span><div class="f2" style="margin-top:4px"><div class="sig on">' + SIG1 + '<span>Technician</span></div><div class="sig on">' + SIG2 + '<span>Customer</span></div></div></div>' +
+    '<div class="pd-f">ServiceMS · เอกสารตัวอย่างสำหรับการสาธิต</div></div><div class="pdf-bar">📄 SR-DEMO-001.pdf</div>';
+  const openModal = (k) => { modal.innerHTML = '<div class="mm-box">' + MODALS[k] + '</div>'; modal.classList.add('on'); };
+  const closeModal = () => { modal.classList.remove('on'); modal.innerHTML = ''; };
+  const M = (id) => modal.querySelector('#' + id);
+  function toast(html) { toastEl.innerHTML = html; toastEl.classList.add('on'); clearTimeout(toastEl._h); toastEl._h = setTimeout(() => toastEl.classList.remove('on'), 2800); }
+
+  /* ── cursor, typing, chat helpers ── */
+  let cx = 0, cy = 0;
+  async function moveTo(el, dur) {
+    if (!el) return;
+    cursor.classList.add('on');
+    const sc = stage.getBoundingClientRect().width / 1920 || 1;
+    const r = el.getBoundingClientRect(), R = root.getBoundingClientRect();
+    cx = (r.left - R.left + r.width * 0.5) / sc; cy = (r.top - R.top + r.height * 0.6) / sc;
+    cursor.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+    await wait(dur || 580);
+  }
+  async function click(el) {
+    await moveTo(el);
+    const rp = document.createElement('i'); rp.className = 'rip'; rp.style.left = cx + 'px'; rp.style.top = cy + 'px';
+    root.appendChild(rp); setTimeout(() => rp.remove(), 650);
+    if (el) { el.classList.add('pressed'); await wait(190); el.classList.remove('pressed'); }
+  }
+  async function typeIn(el, text, sp) {
+    el.textContent = ''; el.classList.add('typing', 'has');
+    for (const ch of text) { el.textContent += ch; await wait(sp || 30); }
+    el.classList.remove('typing');
+  }
+  async function botSay(m) { const d = bub(['b typing', '<i></i><i></i><i></i>']); await wait(420); d.className = 'bb b in'; d.innerHTML = m[1]; scrollChat(); await wait(220); }
+  async function userSay(text, shown) { await typeIn(pin, text, 26); await click(q('#psend')); pin.textContent = ''; pin.classList.remove('has'); bub(['u', shown || text]); await wait(200); }
+  async function sendMedia(m) { await click(q('#pplus')); bub(m); await wait(420); }
+  async function push(m) { phone.classList.remove('buzz'); void phone.offsetWidth; phone.classList.add('buzz'); bub(m); await wait(600); }
+  async function chatScript(L, a) { // L = REG / REP · a = index ของคำถามที่เป็นไฟล์/สื่อ
+    for (let k = 1; k < L.length - 1; k++) {
+      const m = L[k];
+      if (m[0] === 'b') { if (k === L.length - 4) act(2); await botSay(m); }
+      else if (m[0] === 'u') await userSay(m[1]);
+      else await sendMedia(m);
+    }
+    await botSay(L[L.length - 1]);
+  }
+  function act(n) {
+    const g = gsEls[step]; if (!g) return;
+    g.querySelectorAll('li').forEach((li, k) => { li.className = k < n ? 'done' : k === n ? 'now' : ''; });
+    g.querySelector('.gs-m').classList.toggle('now', n === -1);
+  }
+  async function nav(id) { act(-1); await click(mnav.querySelector('[data-m="' + id + '"]')); S.page = id; render(); await wait(420); }
+
+  /* ── ฉาก: ① ลงทะเบียน ── */
+  const REG_SCENES = [
+    async () => {
+      act(0); await click(q('#qReg')); setQR(false); bub(REG[0]); await wait(280);
+      act(1); await chatScript(REG);
+      await wait(350); S.rq = 1; render(); toast('🛡️ <b>ลูกค้าลงทะเบียน (PENDING)</b><br>Project · ' + PRJ);
+      await moveTo(bell, 650); await wait(1000);
+    },
+    async () => {
+      await nav('cr'); act(0); await click(mbody.querySelector('#bScr')); openModal('scr'); await wait(350);
+      act(1); await click(M('fJob')); await typeIn(M('fJob'), JOB, 28);
+      await click(M('fHd')); await typeIn(M('fHd'), '2026-12-01', 28);
+      await click(M('fWt')); await typeIn(M('fWt'), 'FULL', 40);
+      act(2); await click(M('bOk')); closeModal(); S.rq = 2; S.ho = 'SUBMITTED'; render('rgc');
+      toast('📥 ส่งเข้า Job Under Review · <b>' + JOB + '</b> (SUBMITTED)'); await wait(500); await push(REG_PUSH[1]); await wait(900);
+    },
+    async () => {
+      await wait(300); custHTML = chat.innerHTML; chat.innerHTML = ''; setOwner('mgr');
+      await push(['b cardx', '<div class="fx-h">📋 งานรออนุมัติ</div><div class="fx-b"><b>Project Handover</b><br>' + JOB + ' — ' + PRJ + '<br><small>ลูกค้า ' + CUS + '</small></div>' +
+        '<div class="fx-a"><span>🔗 เปิดตรวจสอบรายละเอียด</span><span class="ok" id="fxOk">✅ อนุมัติ</span><span>↩️ ตีกลับ</span></div>']);
+      act(0); await click(q('#fxOk'));
+      act(1); await botSay(['b', '🔐 กรุณาพิมพ์ <b>PIN 4-6 หลัก</b> เพื่อยืนยันการอนุมัติ']); await userSay('••••••');
+      await botSay(['b', '✅ <b>อนุมัติเรียบร้อยแล้วค่ะ</b><br>Project Handover ' + JOB]);
+      S.ho = 'APPROVED'; S.rq = 3; render('jurc'); toast('✅ อนุมัติผ่าน LINE + PIN · <b>' + JOB + '</b>');
+      await wait(1300);
+      act(2); chat.innerHTML = custHTML; setOwner('cust'); scrollChat(true); await wait(300); await push(REG_PUSH[2]); await wait(1300);
+    }
+  ];
+  /* ── ฉาก: ② แจ้งซ่อม ── */
+  const REP_SCENES = [
+    async () => {
+      act(0); await click(q('#qRep')); setQR(false); bub(REP[0]); await wait(280);
+      act(1); await chatScript(REP);
+      await wait(350); S.req = 1; render(); toast('🛠️ <b>ลูกค้าแจ้งซ่อม (PENDING)</b><br>' + JOB + ' · ตู้ควบคุมไฟฟ้าไม่จ่ายไฟ');
+      await moveTo(bell, 650); await wait(1000);
+    },
+    async () => {
+      await nav('cr'); act(0); await click(mbody.querySelector('#bApv')); openModal('apv'); await wait(350);
+      act(1); await click(M('fRef')); await typeIn(M('fRef'), JOB + ' — ' + PRJ, 24);
+      await click(M('fPs')); await typeIn(M('fPs'), '2026-12-18', 26);
+      await click(M('fPf')); await typeIn(M('fPf'), '2026-12-18', 26);
+      act(2); await click(M('bOk')); closeModal(); S.req = 2; S.so = 'PENDING'; render('rq');
+      toast('✅ อนุมัติแล้ว · ออกใบสั่งงาน <b>SO-DEMO-001</b>'); await wait(500); await push(REP_PUSH[1]); await wait(900);
+    },
+    async () => {
+      await nav('team'); act(0); await click(mbody.querySelector('#bAssign')); openModal('asg'); await wait(350);
+      act(1); await click(M('fSO')); await typeIn(M('fSO'), 'SO-DEMO-001 · ตู้ควบคุมไฟฟ้าไม่จ่ายไฟ', 20);
+      for (const id of ['cA', 'cB']) { await click(M(id)); M(id).classList.add('on'); await wait(140); }
+      act(2); await click(M('bOk')); closeModal(); S.team = true; S.so = 'IN_PROGRESS'; render('schrow');
+      toast('🔧 มอบหมายทีมช่างแล้ว · สถานะ <b>IN_PROGRESS</b>'); await wait(500); await push(REP_PUSH[2]); await wait(900);
+    },
+    async () => {
+      await nav('so'); act(0); await click(mbody.querySelector('#bDone')); openModal('chk'); await wait(350);
+      act(1); await click(M('bGps')); M('map').classList.add('drop'); await wait(400); await typeIn(M('fLat'), '13.7563, 100.5018', 26);
+      act(2); await click(M('bOk')); closeModal(); S.so = 'DONE'; render('sorow');
+      toast('📍 Check-in สำเร็จ · สถานะ <b>DONE</b>'); await wait(500); await push(REP_PUSH[3]); await wait(900);
+    },
+    async () => {
+      await nav('sr'); act(0); await click(mbody.querySelector('#bNewSR')); openModal('sr'); await wait(350);
+      await click(M('fSO')); await typeIn(M('fSO'), 'SO-DEMO-001 (DONE)', 22);
+      act(1); await click(M('fDet')); await typeIn(M('fDet'), 'เปลี่ยน Breaker และตรวจสอบระบบไฟฟ้า ใช้งานได้ปกติ', 18);
+      for (const id of ['pB', 'pA']) { await click(M(id)); M(id).classList.add('on'); await wait(140); }
+      act(2); for (const id of ['sT', 'sC']) { await moveTo(M(id), 480); M(id).classList.add('on'); await wait(900); }
+      await click(M('bOk')); closeModal(); S.sr = true; render('srrow'); toast('📝 สร้าง Service Report <b>SR-DEMO-001</b>');
+      await wait(650); await click(mbody.querySelector('#bPDF')); pdf.classList.add('on'); await wait(1800);
+    }
+  ];
+  const SCENES = { reg: REG_SCENES, rep: REP_SCENES };
+
+  /* ── control ── */
+  function setup(i) {
+    T++;
+    closeModal(); pdf.classList.remove('on'); toastEl.classList.remove('on'); cursor.classList.remove('on');
+    if (flow === 'reg') {
+      Object.assign(S, { rq: i >= 2 ? 2 : i >= 1 ? 1 : 0, ho: i >= 2 ? 'SUBMITTED' : '', req: 0, so: '', team: false, sr: false,
+        role: i >= 2 ? 'manager' : 'section', page: i >= 2 ? 'jur' : 'dash' });
+    } else {
+      Object.assign(S, { rq: 3, ho: 'APPROVED', req: i >= 2 ? 2 : i >= 1 ? 1 : 0, so: i >= 4 ? 'DONE' : i >= 3 ? 'IN_PROGRESS' : i >= 2 ? 'PENDING' : '',
+        team: i >= 3, sr: false, role: i <= 1 ? 'manager' : 'section', page: ['dash', 'dash', 'dash', 'team', 'so'][Math.max(0, i)] });
+    }
+    render(); phoneTo(i);
+    gsEls.forEach((g, k) => { g.classList.toggle('on', k === i); g.classList.toggle('ok', k < i); g.querySelectorAll('li').forEach(li => { li.className = ''; }); g.querySelector('.gs-m').classList.remove('now'); });
+  }
+  function paintPlay() {
+    playBtn.classList.toggle('run', chain);
+    playBtn.innerHTML = ico(chain ? 'pause' : 'play') + '<span>' + (chain ? 'หยุด' : 'เล่นอัตโนมัติ') + '</span>';
+  }
+  const lastIdx = () => FLOWS[flow].length - 1;
+  async function runStep(i, ch) {
+    setup(i); step = i; chain = !!ch; paintPlay();
+    try {
+      await wait(250);
+      await SCENES[flow][i]();
+      act(9); gsEls[i].classList.add('ok'); lastDone = i;
+      if (chain && i < lastIdx()) { await wait(900); return runStep(i + 1, true); }
+      if (chain && flow === 'reg') { await wait(1200); switchFlow('rep', true); return runStep(0, true); }
+      chain = false; paintPlay();
+    } catch (e) { if (e !== STOP) console.error(e); }
+  }
+  function switchFlow(f, keepChain) {
+    T++; flow = f; step = -1; lastDone = -1; if (!keepChain) chain = false;
+    renderGuide(); setup(-1); paintPlay();
+  }
+  function stop() { T++; chain = false; paintPlay(); cursor.classList.remove('on'); }
+  function play() { if (chain) return stop(); runStep(lastDone >= lastIdx() ? 0 : lastDone + 1, true); }
+  function next() {
+    const s = step > lastDone ? step + 1 : lastDone + 1;
+    if (s <= lastIdx()) return runStep(s, false);
+    if (flow === 'reg') { switchFlow('rep'); return runStep(0, false); }
+    runStep(0, false);
+  }
+  function reset() { switchFlow(flow); }
+
+  slideEl.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-demo]');
+    if (b) { b.blur(); ({ play, next, reset })[b.dataset.demo](); return; }
+    const t = e.target.closest('[data-flow]');
+    if (t) { if (t.dataset.flow !== flow) switchFlow(t.dataset.flow); return; }
+    const g = e.target.closest('.gs');
+    if (g) runStep(+g.dataset.s, false);
+  });
+  window.demoNext = next;
+  window.demoOnSlide = (s) => { if (s !== slideEl && (chain || step > lastDone)) stop(); };
+  window.demoDebug = { runStep, switchFlow, S, get flow() { return flow; } };
+  renderGuide(); setup(-1); paintPlay();
+})();
+
+addEventListener('resize', fit);
+fit();
+go(Math.max(0, Math.min(N - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1)));
+</script>
+</body>
+</html>
